@@ -2,6 +2,8 @@
 
 [进入游戏大厅](https://jaguarliuu.github.io/flash-isle/) · [查看发布进度](https://github.com/jaguarliuu/flash-isle/actions/workflows/pages.yml)
 
+**换电脑继续开发**　看[跨电脑开发与同步](DEVELOPMENT.md)。用 Codex 打开克隆后的仓库根目录，输入 `$flash-isle-dev` 即可调用[项目技能](.agents/skills/flash-isle-dev/SKILL.md)。推送开发分支可换机接力，合入 `main` 会自动发布。
+
 首推 [《七号仓库》V3.1](https://jaguarliuu.github.io/flash-isle/#play/warehouse-07)。在封锁的港区夺回机密数据，或者先去训练场练习射击和翻越。向下滚动可找到休闲小游戏。收藏、最近记录和本地成绩保存在当前浏览器。
 
 首页的四段实机视频静音轮播，可以点击卡片、用方向键或左右滑动来切换。开启系统的减少动态效果设置时，首页默认显示静态画面。点击“立即开玩”后才下载约 47 MB 的 Unity 游戏文件。建议使用支持 WebGL 2 的浏览器。

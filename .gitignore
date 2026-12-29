@@ -7,6 +7,17 @@
 !/build.mjs
 !/test.mjs
 !/README.md
+!/DEVELOPMENT.md
+!/.agents/
+/.agents/*
+!/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/flash-isle-dev/
+/.agents/skills/flash-isle-dev/*
+!/.agents/skills/flash-isle-dev/SKILL.md
+!/.agents/skills/flash-isle-dev/agents/
+/.agents/skills/flash-isle-dev/agents/*
+!/.agents/skills/flash-isle-dev/agents/openai.yaml
 !/.gitignore
 !/.gitattributes
 games/*

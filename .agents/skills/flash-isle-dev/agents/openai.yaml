@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛开发与同步"
+  short_description: "换电脑接着开发闪游岛单文件游戏，验证本地预览、同步分支和发布"
+  default_prompt: "用 $flash-isle-dev 检查仓库和分支，告诉我在哪里接着开发并启动本地预览，先不推送。"
