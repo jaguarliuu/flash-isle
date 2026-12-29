@@ -25,6 +25,10 @@ site/*
 !site/avatar.svg
 !site/cover.svg
 !site/icons.svg
+!site/warehouse.svg
+!site/showcase.js
+!site/showcase.css
+!/warehouse/
 .env*
 *.pem
 *.key

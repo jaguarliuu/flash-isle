@@ -25,6 +25,8 @@ jobs:
       - name: 验证上架规则并打包
         run: |
           node --check site/app.js
+          node --check site/showcase.js
+          node --check warehouse/range.js
           node --test test.mjs
           node build.mjs
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1

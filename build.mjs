@@ -1,5 +1,6 @@
 // Build without executing any game code or installing dependencies.
 import {createHash} from 'node:crypto';
+import {gunzipSync} from 'node:zlib';
 import {lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, rmSync} from 'node:fs';
 import {dirname, extname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -7,7 +8,7 @@ import {fileURLToPath} from 'node:url';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const validID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
 const root = dirname(fileURLToPath(import.meta.url));
-const shell = ['index.html','app.js','style.css','icons.svg','mark.svg','avatar.svg','cover.svg'];
+const shell = ['index.html','app.js','style.css','icons.svg','mark.svg','avatar.svg','cover.svg','warehouse.svg','showcase.css','showcase.js'];
 const decoder = new TextDecoder('utf-8',{fatal:true});
 const decode = bytes => decoder.decode(bytes);
 const defaults = {version:'1.0',genre:'其他',description:'单人游戏，打开即可游玩。'};
@@ -38,7 +39,7 @@ export function collect(folder) {
     if (meta.hidden) continue;
     const norm=stem.normalize('NFC').toLowerCase();
     const id=meta.id ?? (validID.test(norm) ? norm : 'game-'+sha(norm).slice(0,12));
-    if (typeof id!=='string' || !validID.test(id) || ids.has(id)) fail('编号无效或重复');
+    if (typeof id!=='string' || !validID.test(id) || id==='warehouse-07' || ids.has(id)) fail('编号无效或重复');
     ids.add(id);
     const html=read(join(folder,name));
     const page=decode(html);
@@ -69,12 +70,49 @@ export function collect(folder) {
     items.push({order,row});
   }
   const games=items.sort((a,b)=>a.order-b.order).map(i=>i.row);
-  check(games.length>0,'没有可发布的游戏，已停止发布');
   return {files,games};
+}
+
+// The flagship uses a fixed, audited WebGL release. Ignore unrelated local files.
+function warehouse(files) {
+  const dir=join(root,'warehouse');
+  const input=key=>read(join(dir,key));
+  const {manifest,id,title,genre,tags,description,version,controls}=JSON.parse(decode(input('game.json')));
+  check(id==='warehouse-07','主推游戏编号无效');
+  const game=new Map();
+  for (const file of ['index.html','depot.webp','audio.js','clips.js','range.css','range.js',
+                       'Build/Stride07.loader.js','Build/Stride07.framework.js']) game.set(file,input(file));
+  for (const k of ['data','wasm']) {
+    const {length,sha256,chunks}=manifest[k];
+    const parts=chunks.map(({key,size},i)=>{
+      check(key==='Build/'+k+'-'+String(i).padStart(2,'0')+'.bin','分段名称无效');
+      const bytes=input(key);
+      check(bytes.length===size,'分段不完整 '+key);
+      game.set(key,bytes);
+      return bytes;
+    });
+    const raw=gunzipSync(Buffer.concat(parts));
+    check(raw.length===length && sha(raw)===sha256,'Unity 文件校验失败 '+k);
+  }
+  game.set('build.json',Buffer.from(JSON.stringify(manifest)));
+  const prefix='games/'+id+'/'+sha([...game].map(([file,body])=>file+sha(body)).join('|')).slice(0,16)+'/';
+  for (const [file,body] of game) files.set(prefix+file,body);
+  function asset(key) {
+    const bytes=input(key);
+    const url='art/07-'+key.replace('films/','').split('.')[0]+'-'+sha(bytes).slice(0,16)+extname(key);
+    files.set(url,bytes);
+    return url;
+  }
+  const scenes=[['dock','夜航行动'],['fight','仓库防卫'],['rifle','枪械检视'],['course','越障训练']]
+    .map(([key,name])=>({name,image:asset('films/'+key+'.webp'),video:asset('films/'+key+'.mp4')}));
+  return {id,title,genre,tags,description,version,controls,featured:true,entry:prefix+'index.html',
+    bytes:[...game.values()].reduce((sum,v)=>sum+v.length,0),cover:asset('cover.webp'),
+    thumb:asset('cover-sm.webp'),banner:asset('harbor.webp'),preview:asset('trailer.mp4'),scenes};
 }
 
 function build() {
   const {files,games}=collect(join(root,'games'));
+  games.unshift(warehouse(files));
   const output=new Map([...files].map(([file,bytes])=>['library/'+file,bytes]));
   check(lstatSync(join(root,'site')).isDirectory(),'网站目录无效');
   for (const file of shell) output.set(file,read(join(root,'site',file)));

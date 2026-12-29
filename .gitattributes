@@ -4,3 +4,4 @@ games/*.html -text
 *.jpg binary
 *.webp binary
 *.png binary
+*.bin binary

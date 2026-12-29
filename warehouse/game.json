@@ -1,0 +1,152 @@
+{
+  "id": "warehouse-07",
+  "title": "七号仓库",
+  "genre": "射击",
+  "tags": [
+    "第一人称射击",
+    "战术突围",
+    "单人行动"
+  ],
+  "description": "潜入封锁的港区，夺回机密数据，突破无人机防线。",
+  "version": "3.1",
+  "controls": [
+    [
+      "W A S D",
+      "移动，按住 Shift 向前冲刺"
+    ],
+    [
+      "鼠标左右键",
+      "左键射击，按住右键瞄准"
+    ],
+    [
+      "空格 / C",
+      "跳跃或翻越低栏，按住 C 蹲行"
+    ],
+    [
+      "R / Q / E",
+      "换弹、释放脉冲、按住交互"
+    ],
+    [
+      "Z / X",
+      "向左或向右探身"
+    ],
+    [
+      "Esc / P",
+      "暂停、设置或返回游戏主菜单"
+    ],
+    [
+      "拖动模式",
+      "按住左键拖动转向，按 J 射击"
+    ],
+    [
+      "触屏",
+      "横屏游玩。左侧移动，右侧转向和开火"
+    ]
+  ],
+  "manifest": {
+    "data": {
+      "length": 43389360,
+      "sha256": "ee3f1ef512e830b1e0a05a1d71fb20e29d587979e0f04aae94dec21a1fd11ffc",
+      "chunks": [
+        {
+          "key": "Build/data-00.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-01.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-02.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-03.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-04.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-05.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-06.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-07.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-08.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-09.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-10.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-11.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-12.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-13.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-14.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-15.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-16.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/data-17.bin",
+          "size": 377106
+        }
+      ]
+    },
+    "wasm": {
+      "length": 36203140,
+      "sha256": "2a5b7ccbc3e587af14d9ac27bf22601d9f83e8792133568c126932482622c03d",
+      "chunks": [
+        {
+          "key": "Build/wasm-00.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/wasm-01.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/wasm-02.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/wasm-03.bin",
+          "size": 2097152
+        },
+        {
+          "key": "Build/wasm-04.bin",
+          "size": 1864112
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439 107">
+<!-- A custom oblique block title. Each glyph is a set of cut metal strokes. -->
+<g fill="#fbfcfc" transform="translate(20 2) skewX(-10)">
+<path d="M31 4h22v26l47-6v18l-47 6v31q0 4 4 4h19l4-22 18-3-4 29q-2 14-17 14H48q-17 0-17-16V51L1 55V37l30-4z"/>
+<g transform="translate(108)">
+<path fill-rule="evenodd" d="M9 6h85v39H9zM29 21v9h45v-9z"/>
+<path d="M2 50h99v15H37l-2 5h61l-6 21q-3 10-15 10H43l-4-13h31l2-5H9l7-18H2z"/>
+</g>
+<g transform="translate(214)">
+<path d="M39 3h23q11 16 39 24v18Q66 37 50 21 32 38 0 45V27Q28 19 39 3z"/>
+<path d="M11 42h77v23q0 11-12 11H45l-5-14h27v-5H32v24q0 4 5 4h59l-4 16H28q-17 0-17-15z"/>
+</g>
+<g transform="translate(320)">
+<path d="M42 2h22l5 8h31v16H25v36l-2 23-6 16H-3l6-22 2-24V10h42z"/>
+<path d="M46 29h19l-3 6h36v15H55l-7 12h12v-8h19v8h16v13H79v6h22v14H79v7H60v-7H24V81h36v-6H28V62l8-12h-8V35h15z"/>
+</g></g></svg>

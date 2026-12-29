@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>七号仓库 · 夜航行动 ｜ Meshy Land</title>
+<meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d161c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230d151b'/%3E%3Cpath fill='%23ff9a31' d='M4 30L12 10H18L10 30ZM14 30L22 10H28L20 30ZM24 30L32 10H38L30 30Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="range.css">
+</head>
+<body data-phase="home">
+<svg width="0" height="0" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
+ <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z M16 8q4 4 0 8 M19 5q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z M16 9l6 6 M22 9l-6 6"/></symbol>
+ <symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5 M15 4h5v5 M4 15v5h5 M15 20h5v-5"/></symbol>
+ <symbol id="tune" viewBox="0 0 24 24"><path d="M4 7h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+ <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+ <symbol id="stride" viewBox="0 0 24 24"><path d="M3 17h4v-5h5V7h5 M12 19l9-9m0 6v-6h-6"/></symbol>
+ <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M1 12h5m12 0h5M12 1v5m0 12v5"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M9 2h6m-3 0v3m0 4v4l3 2m3-8 2-2"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+ <symbol id="medal" viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v5m-5 1h10"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5 3 8 9 11 6-3 9-6 9-11V5z M12 6v11 M8 11h8"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+ <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M8 6V3h8v3M7 6v14M17 6v14M2 12h20"/></symbol>
+ <symbol id="gun" viewBox="0 0 188 51"><path fill="currentColor" stroke="none" d="M1 17h7v2h17v-4h5V9l3-5h3l-1 10h59v-3h23v-2h6v4h11v4h20l6-2 23-1v28l-5 1-12-11-13-1-5-6h-18l-7 5 6 14-10 3-7-12-13-2-4 16-17-5 5-17H36v-3h-9v-2H1z"/></symbol>
+</defs></svg>
+<canvas id="game" tabindex="-1" aria-label="七号仓库 3D 第一人称画面"></canvas>
+<div id="backdrop"></div><div id="wash"></div>
+<header id="nav">
+ <div class="brand"><i class="mark"></i><b>MESHY LAND</b><span>单人行动　/　V3.1</span></div>
+ <div class="toolbar">
+ <button class="icon" id="sound" title="静音" aria-label="静音"><svg><use href="#audio"/></svg></button>
+ <button class="icon" id="settingsBtn" title="游戏设置" aria-label="游戏设置"><svg><use href="#tune"/></svg></button>
+ <button class="icon" id="fullscreen" title="全屏" aria-label="全屏"><svg><use href="#full"/></svg></button>
+ </div>
+</header>
+<main id="home">
+ <div class="eyebrow"><span class="shortline"></span>DEPOT 07 <i>/</i> NIGHT SHIFT</div>
+ <h1>七号仓库</h1>
+ <div class="goalLine" role="group" aria-label="选择行动">
+  <button id="normal" aria-pressed="true"><svg><use href="#shield"/></svg>夜航行动</button><em></em>
+  <button id="timed" aria-pressed="false"><svg><use href="#clock"/></svg>限时突围 <small>90s</small></button>
+ </div>
+ <p class="brief" id="briefNormal">守卫机群正在巡逻，枪声会引来侧翼包抄。<br>恢复供电，取回数据，赶到北码头撤离。</p>
+ <p class="brief" id="briefRush" hidden>90 秒内带数据撤离。守卫增援更快，途中没有检查点。<br>回收橙色记录器，每个延长 12 秒。</p>
+ <div id="choices" class="actions" hidden>
+  <button class="primary" id="mission">开始行动 <svg><use href="#go"/></svg></button>
+  <button class="secondary" id="training"><svg><use href="#target"/></svg>训练场</button>
+ </div>
+ <div id="loading"><div><span id="loadTxt">正在装载装备</span><b id="loadNum">0%</b></div><progress id="loadBar" value="0" max="1"></progress><button id="retry" hidden>重新加载</button></div>
+ <div class="record"><svg><use href="#medal"/></svg>最佳得分 <strong id="missionBest">—</strong><em></em>最快撤离 <strong id="missionTime">—</strong></div>
+</main>
+<div id="loadout"><svg class="gun"><use href="#gun"/></svg><div><small>本次装备</small><b>HK416</b></div></div>
+<footer id="footer">
+ <div class="keys"><span><kbd data-bind="move"></kbd> 移动</span><span><kbd data-bind="fire"></kbd> 射击</span><span><kbd data-bind="aim"></kbd> 瞄准</span><span><kbd data-bind="jump"></kbd> 跳跃</span><span><kbd data-bind="lean"></kbd> 探头</span><span><kbd data-bind="reload"></kbd> 换弹</span></div>
+ <button class="link" id="about">操作与署名 <b>＋</b></button>
+</footer>
+<section id="play">
+ <div id="ops" hidden>
+  <div id="ping"></div>
+  <div id="bearing"><b></b><span></span></div>
+  <div id="salvage"><i>+</i> <span></span></div>
+  <div id="use"><span></span><div><i></i></div></div>
+  <div id="pulse"><kbd data-bind="pulse"></kbd><span>电磁脉冲</span><b></b><div><i></i></div></div>
+  <div id="bonus"><svg><use href="#case"/></svg><b>0 / 3</b></div>
+ </div>
+ <div id="battle" hidden>
+  <div id="edgeBurn"></div><div id="direction"><i></i></div>
+  <div id="airMarks"><div><span></span><b></b><i></i></div><div><span></span><b></b><i></i></div><div><span></span><b></b><i></i></div></div>
+  <div id="shields"><div><svg><use href="#shield"/></svg><b id="hp">100</b><span>护盾</span></div><div class="meter"><i id="hpBar"></i></div></div>
+  <div id="danger"></div><div id="hurt"></div>
+ </div>
+ <div id="hudTop">
+  <div id="objective"><div class="lineLabel"><i class="mark"></i><span id="waveName">固定靶</span><small id="wave"></small></div>
+  <div class="progress"><strong id="hits">0</strong><span id="quota"> / 36</span></div><div id="track"><i></i></div><ol id="steps" hidden>
+   <li><span>跃过橙色矮栏</span><kbd data-bind="jump"></kbd></li>
+   <li><span>蹲穿蓝色通道</span><kbd data-bind="duck"></kbd></li>
+   <li><span>探头命中靶面</span><kbd data-bind="lean"></kbd></li>
+   <li><span>冲刺后开火</span><kbd data-bind="run"></kbd></li>
+  </ol><div id="intel" hidden><i></i><span id="contact"></span></div></div>
+  <div id="timer"><svg><use href="#clock"/></svg><b id="time">01:00</b></div>
+  <div id="stats"><div id="score">0</div><div class="statsLine">得分 <em></em> 命中率 <b id="accuracy">—</b></div></div>
+ </div>
+ <div id="combo"><b id="comboNum"></b> 连击<div></div></div>
+ <div id="reticle"><i></i><i></i><i></i><i></i><u></u></div>
+ <div id="hitmark"><i></i><i></i><i></i><i></i></div>
+ <div id="floatHit"></div><div id="feed"></div><div id="round"></div><div id="cue"></div>
+ <div id="action"><span></span><div><i></i></div></div>
+ <div id="notice"></div>
+ <div id="ammo">
+  <div class="weapon"><span id="dragMode" hidden><kbd data-bind="drag"></kbd> 射击</span><span id="selectMode">全自动</span><em></em>HK416 <svg class="gun"><use href="#gun"/></svg></div>
+  <strong id="rounds">30</strong><span id="cap">/ 30</span>
+  <div id="ammoBar"><i></i></div>
+ </div>
+ <div id="posture" hidden><i></i><b></b></div>
+ <div class="tips" id="tips"><span class="opkey"><kbd data-bind="use"></kbd> 交互</span><span><kbd data-bind="run"></kbd> 冲刺</span><span><kbd data-bind="duck"></kbd> 蹲下</span><span><kbd data-bind="jump"></kbd> 跳跃</span><span><kbd data-bind="lean"></kbd> 探头</span><span class="mapkey"><kbd data-bind="map"></kbd> 地图</span><span><kbd>Esc</kbd> 暂停</span></div>
+ <div id="ready"><span id="readyTxt"></span><b id="countdown"></b></div>
+</section>
+<div id="touch">
+ <div id="stick"><i></i></div>
+ <button id="touchPause" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+ <button id="touchFire" aria-label="开火"><svg><use href="#target"/></svg></button>
+ <button id="touchEMP" hidden>脉冲</button><button id="touchUse" hidden>操作</button>
+ <button id="touchJump" aria-label="跳跃">跳跃</button>
+ <button id="touchLeft" aria-pressed="false" aria-label="左探头">左探</button>
+ <button id="touchRight" aria-pressed="false" aria-label="右探头">右探</button>
+ <button id="touchCrouch" aria-pressed="false">下蹲</button><button id="touchReload">换弹</button><button id="touchAim">瞄准</button>
+</div>
+<section id="pauseMenu" class="surface" hidden>
+ <div class="eyebrow"><span class="shortline"></span>PAUSED</div>
+ <h2>已暂停</h2>
+ <p id="pauseSummary"></p>
+ <div id="inputInfo"><span id="currentInput"></span><button id="lockAgain" class="link" hidden>尝试锁定</button></div>
+ <div class="actions"><button class="primary" id="resume">继续游戏 <svg><use href="#go"/></svg></button><button class="secondary" id="restart">重新开始</button></div>
+ <div class="more"><button id="pauseSettings" class="link">游戏设置</button><button id="pauseHelp" class="link">操作说明</button><button id="exit" class="link">返回主界面</button></div>
+</section>
+<aside id="atlas" hidden aria-label="当前区域平面图">
+ <div class="planTop"><b id="chartName"></b><small>北 ↑</small></div>
+ <div id="chart"></div>
+ <div class="planKey"><span>◆　你的位置</span><span id="gateKey"></span></div>
+</aside>
+<section id="result" class="surface" hidden>
+ <div class="eyebrow"><i class="mark"></i> DEPOT 07 <i>/</i> 本局报告</div>
+ <h2 id="verdict">挑战结束</h2>
+ <div id="scoreResult"><strong></strong> 分 <label id="recordTag"></label></div>
+ <div id="metrics"></div>
+ <p id="recap"></p>
+ <div class="actions"><button class="primary" id="checkpoint" hidden>从检查点继续</button><button class="primary" id="again">再来一局 <svg><use href="#go"/></svg></button><button class="secondary" id="back">返回主界面</button></div>
+</section>
+<dialog id="modes">
+ <div class="dialogTitle">训练场<button aria-label="关闭" class="icon close"><svg><use href="#cross"/></svg></button></div>
+ <button class="rangeItem" id="drill"><svg><use href="#stride"/></svg><span>动作练习<small>跳栏、蹲行、探头命中、冲刺射击</small></span><b>V3.1</b></button>
+ <button class="rangeItem" id="defend"><svg><use href="#shield"/></svg><span>仓库防卫<small>新仓库自由移动 · 三波 15 架</small></span><b id="raidBest">—</b></button>
+ <button class="rangeItem" id="start"><svg><use href="#clock"/></svg><span>计时打靶<small>60 秒内击倒 36 个靶</small></span><b id="best">—</b></button>
+ <button class="rangeItem" id="practice"><svg><use href="#target"/></svg><span>自由练习<small>不限时，练习瞄准、连射和换弹</small></span><b>∞</b></button>
+</dialog>
+<dialog id="config" aria-labelledby="settingsName">
+ <div class="dialogTitle"><span id="settingsName">游戏设置</span><button aria-label="关闭" class="icon close"><svg><use href="#cross"/></svg></button></div>
+ <nav id="panes" aria-label="设置分类"><button id="basicTab" aria-pressed="true" aria-controls="preferences">视角与声音</button><button id="keyTab" aria-pressed="false" aria-controls="keyPanel">按键设置</button></nav>
+ <section id="preferences">
+  <div class="sliderGrid">
+   <label>转向灵敏度 <output id="sensitivityVal"></output><input aria-label="转向灵敏度" type="range" id="sensitivity" min="20" max="220" step="5"></label>
+   <label>开镜灵敏度 <output id="aimVal"></output><input aria-label="开镜灵敏度" type="range" id="aimSpeed" min="25" max="180" step="5"></label>
+   <label>垂直视野 <output id="fovVal"></output><input aria-label="垂直视野" type="range" id="fov" min="54" max="82" step="1"></label>
+   <label>音效音量 <output id="volumeVal"></output><input aria-label="音效音量" type="range" id="volume" min="0" max="100"></label>
+  </div>
+  <div class="sliderGrid toggles">
+   <label>画面精度<select id="quality"><option value="0.68">流畅</option><option value="1">标准</option><option value="1.3">精细</option></select></label>
+   <label>鼠标射击键<select id="fireSide"><option value="0">左键</option><option value="1">右键</option></select></label>
+   <label>减弱镜头晃动<input type="checkbox" id="gentle"></label>
+   <label>减弱枪口闪光<input type="checkbox" id="dim"></label>
+  </div>
+ </section>
+ <section id="keyPanel" hidden>
+  <div class="keyStatus"><span id="keyStatus" aria-live="polite"></span><button id="swap" class="link" hidden>交换按键</button><button id="cancelKey" class="link" hidden>取消</button></div>
+  <div id="bindingGrid"></div>
+ </section>
+ <div class="settingsFoot"><button id="defaults" class="link">恢复默认</button><small id="saved">自动保存在本机</small><button id="applyConfig" class="primary">完成</button></div>
+</dialog>
+<dialog id="notes">
+ <div class="dialogTitle">行动手册<button aria-label="关闭" class="icon close"><svg><use href="#cross"/></svg></button></div>
+ <h3>夜航行动</h3>
+ <p>在配电厅清除守卫，走到橙色标记前，面朝控制台按住 <b data-bind="use"></b>。进仓库启动数据传输后，转身防守。带数据前往北码头，摧毁重装机和僚机，在绿色接应区内等待撤离。</p>
+ <p>按 <b data-bind="pulse"></b> 发出电磁脉冲，清除来弹并让当前的无人机暂时停机。充能需要 13 秒。击中发光核心能造成双倍伤害。遭到锁定时横移，重装机会同时射出三枚脉冲弹。</p>
+ <p>每区有一个橙色记录器。靠近即可回收，获得 500 分并补充最多 25 点护盾。每次开启闸门可恢复最多 35 点护盾并保存本局检查点。返回主界面或刷新会重置进度。</p>
+ <p>撤离时，剩余每点护盾奖励 10 分。用时少于 150 秒，每提前一秒再奖 20 分。完整通关才会更新本机最佳纪录。触屏上按住「操作」启动终端，点「脉冲」解围。</p>
+ <h3>巡逻与包抄</h3>
+ <p>青色扫描光表示巡逻，橙色表示查探或搜索，红线表示锁定攻击。疾跑和枪声会引来搜索，蹲行更安静。被目击后，正面的敌机会追上来，僚机会分头绕行。切断视线后换个位置，机群会搜索你最后出现的区域。听到侧面的旋翼声时，留意身后的门。</p>
+ <p>配电厅可以从西侧冷却泵房或东侧变电间绕行。主仓西侧的检修平台能俯瞰通道，上面藏有一枚记录器。东侧调度室的窗口可以对射。</p>
+ <h3>限时突围</h3>
+ <p>从同一条路线撤离，倒计时从 90 秒开始。回收记录器还能延长 12 秒，抵达接应区后要等撤离完成。敌人增援更快，部分机型和巡航路线会改变。没有检查点，剩余每秒奖励 50 分。成绩与夜航行动分别记录。</p>
+ <h3>仓库防卫</h3>
+ <p>可在整个主仓自由移动，守住三波进攻，击落 15 架无人机。用短点射瞄准发光核心可造成双倍伤害。红色提示亮起时，向两侧移动或躲到掩体后，避开来弹。</p>
+ <p>护盾耗尽时本局结束。每波结束补充最多 25 点护盾。通关时每剩 1 点护盾奖励 10 分。</p>
+ <h3>动作练习</h3>
+ <p>在训练场选择动作练习。左侧跳过橙色矮栏，右侧蹲穿蓝灯通道，可双向通过。站稳探头命中一次靶面，再向前冲刺，看到枪口压下后立刻开火。四项可按任意顺序完成，完成后可以继续练习。</p>
+ <h3>计时打靶</h3>
+ <p>60 秒击倒 36 个靶。前 10 个是固定靶，接着是 12 个移动靶，最后 14 个会限时收起。靶面上方红灯闪烁时，目标即将消失。</p>
+ <p>击中靶面得 100 分，靶心得 150 分。2.75 秒内连续命中，每次多加 10 分，最高加 100 分。脱靶或漏靶会中断连击。提前完成按剩余时间每秒加 50 分。</p>
+ <h3>操作</h3>
+ <p><b data-bind="move"></b> 移动，<b data-bind="run"></b> 向前冲刺，<b data-bind="jump"></b> 跳跃。按住 <b data-bind="duck"></b> 蹲行，通道里松开蹲键，离开低顶才会起身。按住 <b data-bind="lean"></b> 向左右探头，身体靠墙时探头幅度会收小。</p>
+ <p>鼠标锁定时用<b data-bind="fire"></b>射击、<b data-bind="aim"></b>瞄准。<b data-bind="cycle"></b> 切换单发与连发，<b data-bind="reload"></b> 换弹，<b data-bind="inspect"></b> 检视，<b data-bind="light"></b> 切换检视灯。行动中按 <b data-bind="map"></b> 查看区域图。Esc 或 <b data-bind="pause"></b> 暂停。</p>
+ <p>拖动模式下，按住左键移动鼠标来转向，按 <b data-bind="drag"></b> 射击，右键瞄准。可在暂停菜单中重新尝试锁定。</p>
+ <p>触屏请横向握持。左摇杆推到前端冲刺，右半屏滑动转向。点按下蹲、探头或瞄准可切换姿势，再次轻触即可取消。按住开火键也可以滑动瞄准。</p>
+ <h3>制作与授权</h3>
+ <p>场景与交互由 Meshy Land 制作。<a href="https://sketchfab.com/3d-models/hk-416-a7-fps-animation-9c05037d7d114ff28a82d8a83003b2bd" target="_blank" rel="noopener">HK416 A7 FPS ANIMATION · BURNER</a>，基于 <a href="https://sketchfab.com/3d-models/hk-416-a7-free-download-a16768f0ffa24737a4fe324a411cfbd9" target="_blank" rel="noopener">HK 416 A7 · r4m</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 署名。已调整材质、镜头、动画分段、服装和蒙皮。</p>
+ <p>本地音效库（CC0）来自 MedicineStorm、rubberduck、Kenney、BMacZero、kindland、faxcorp 和 StarNinjas，另有引擎实时合成的拟音。</p>
+</dialog>
+<dialog id="lockError">
+ <div class="dialogTitle">浏览器未锁定鼠标<button aria-label="关闭" class="icon close"><svg><use href="#cross"/></svg></button></div>
+ <p>可以重试，或使用拖动模式。按住左键拖动转向，按 <b data-bind="drag"></b> 射击，右键瞄准。<b data-bind="jump"></b> 跳跃，Esc 暂停。</p>
+ <div class="actions"><button class="primary" id="tryLock">重试锁定</button><button class="secondary" id="fallback">拖动模式</button></div>
+</dialog>
+<div id="rotate">请将设备横过来，进入游戏</div>
+<script src="clips.js"></script>
+<script src="audio.js"></script>
+<script src="range.js"></script>
+</body>
+</html>

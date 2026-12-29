@@ -20,11 +20,11 @@
     if (style) b.className = style;
     return b;
   };
-  const selector = document.querySelector('.selector');
+  const cinema = new Showcase();
   const search = $('search');
   let checking = false, revision = '', nextCheck;
   const stateKey = 'flash-isle.shelf.1';
-  let all = [], features = [], index = 0, filter = '', view = 'discover';
+  let all = [], flagship, filter = '', view = 'discover';
   let storage = true, launch = null, toastId, homeY = 0, lastFocus;
   const display = {discover:'发现游戏', recent:'最近玩过', saved:'我的收藏'};
   const symbols = {'':'grid','射击':'target','竞速':'speed','冒险':'mountain','益智':'puzzle'};
@@ -97,6 +97,9 @@
           entry:safe(item.entry, /\.html?$/i), cover:item.cover && safe(item.cover,img),
           thumb:item.thumb && safe(item.thumb,img), bannerSm:item.bannerSm && safe(item.bannerSm,img),
           banner:item.banner && safe(item.banner,img), preview:item.preview && safe(item.preview,/\.mp4$/i),
+          scenes:item.id === 'warehouse-07' ? item.scenes.map(s => ({
+            name:String(s.name), image:safe(s.image,img),video:safe(s.video,/\.mp4$/i)
+          })) : [],
           bytes:Number(item.bytes) || 0, featured:item.featured === true, version:String(item.version || '')
         };
         games.push(game);
@@ -120,54 +123,21 @@
     }
     img.src = src;
   }
-  function feature(i) {
-    if (!features.length) return;
-    index = (i + features.length) % features.length;
-    const g = features[index];
-    const image = new Image();
-    image.alt = '';
-    image.fetchPriority = 'high';
-    artwork(image, g.banner || g.cover, g.bannerSm, true);
-    $('stage').classList.toggle('alt', !g.banner);
-    $('stage').replaceChildren(image);
-    $('feature-name').textContent = g.title;
-    $('tags').replaceChildren(...(g.tags.length ? g.tags : [g.genre]).map(t => element('span',t)));
+  function setShowcase() {
+    flagship = gamesById('warehouse-07');
+    if (!flagship) return;
+    const g = flagship;
+    $('tags').replaceChildren(...g.tags.map(t => element('span',t)));
+    $('version').textContent = 'V' + g.version;
     $('blurb').textContent = g.description;
     $('start').onclick = () => openGame(g);
     $('preview').hidden = !g.preview;
     $('preview').onclick = () => showPreview(g);
-    likeState($('keep'), g);
-    [...$('dots').children].forEach((el,n) => {
-      if (index === n) el.setAttribute('aria-current','true');
-      else el.removeAttribute('aria-current');
-    });
+    $('explore').hidden = all.length <= 1;
+    cinema.set(g);
   }
-  function setCarousel() {
-    const current = features[index]?.id;
-    features = all.filter(g => g.featured);
-    if (!features.length && all.length) features = [all[0]];
-    selector.hidden = features.length < 2;
-    $('dots').replaceChildren(...features.map((g, i) => {
-      const b = button('', () => feature(i));
-      b.setAttribute('aria-label', '推荐《' + g.title + '》');
-      return b;
-    }));
-    feature(Math.max(0,features.findIndex(g => g.id === current)));
-  }
-  $('prev').onclick = () => feature(index-1);
-  $('next').onclick = () => feature(index+1);
-  let touchPos;
-  $('hero').addEventListener('touchstart', e => { touchPos = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
-  $('hero').addEventListener('touchend', e => {
-    if (!touchPos) return;
-    const dx = e.changedTouches[0].clientX - touchPos.clientX;
-    const dy = e.changedTouches[0].clientY - touchPos.clientY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > 1.5*Math.abs(dy)) feature(index - Math.sign(dx));
-    touchPos = null;
-  }, {passive:true});
-  $('hero').onkeydown = e => {
-    if (e.key === 'ArrowLeft') feature(index-1);
-    if (e.key === 'ArrowRight') feature(index+1);
+  $('explore').onclick = () => {
+    $('shelf').scrollIntoView({behavior: cinema.reduced.matches ? 'instant' : 'smooth'});
   };
   function showPreview(g) {
     const video = $('film');
@@ -197,6 +167,7 @@
     primary.querySelector('strong').textContent = g.title;
     primary.querySelector('.caption').textContent = (g.tags.length ? g.tags.slice(0,2) : [g.genre]).join('  ·  ');
     likeState(tile.querySelector('.save'),g);
+    cinema.enhance(tile,g);
     return tile;
   }
   function sources() {
@@ -204,12 +175,14 @@
   }
   function renderGrid() {
     const q = search.value.trim().toLocaleLowerCase();
-    const source = sources();
+    const browsing = view === 'discover' && !q;
+    const source = browsing ? all.filter(g=>g!==flagship) : sources();
+    $('shelf').hidden = browsing && !source.length;
     const genres = [...new Set(source.map(g => g.genre))];
     if (!genres.includes(filter)) filter = '';
     const games = source.filter(g => (!filter || g.genre === filter) && (!q ||
       [g.title,g.genre,g.id,...g.tags].join(' ').toLocaleLowerCase().includes(q)));
-    $('section-title').textContent = q ? '搜索结果' : view === 'discover' ? '游戏库' : display[view];
+    $('section-title').textContent = q ? '搜索结果' : view === 'discover' ? '休闲小游戏' : display[view];
     $('filters').hidden = view === 'recent' || genres.length < 2;
     const active = $('filters').contains(document.activeElement);
     $('filters').replaceChildren(...['', ...genres].map(genre => {
@@ -222,7 +195,12 @@
       return b;
     }));
     if (active) $('filters').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
-    $('games').replaceChildren(...games.map(card));
+    cinema.clearCards();
+    $('games').replaceChildren(...games.map((g,i)=>{
+      const tile=card(g);
+      tile.style.setProperty('--delay', Math.min(i,7)*55 + 'ms');
+      return tile;
+    }));
     $('clear').hidden = view !== 'recent' || !mine.recent.length;
     $('empty').hidden = Boolean(games.length);
     if (games.length) return;
@@ -243,8 +221,10 @@
     $('shelf').hidden = false;
     $('erase').hidden = !search.value;
     document.querySelector('.search kbd').hidden = searching;
-    $('hero').hidden = view !== 'discover' || searching || !features.length;
-    if (features.length) likeState($('keep'),features[index]);
+    $('hero').hidden = view !== 'discover' || searching || !flagship;
+    document.body.classList.toggle('spotlight',!$('hero').hidden);
+    if (flagship) likeState($('keep'),flagship);
+    cinema.sync();
     document.title = '闪游岛 · ' + display[view];
     document.querySelectorAll('nav a').forEach(a => {
       if (a.hash === '#' + view) a.setAttribute('aria-current','page');
@@ -280,7 +260,7 @@
       if (link.hash === '#' + view) {
         filter = search.value = '';
         if (!$('notice').hidden) return;
-        if (link.classList.contains('brand')) feature(0);
+        if (link.classList.contains('brand') && flagship) cinema.select(0);
         render();
         window.scrollTo(0,0);
       }
@@ -317,7 +297,8 @@
   ],[['取消',null,'secondary'],['清空记录',() => { mine.recent = []; persist(); renderGrid(); }]]);
   $('about').onclick = () => dialog('关于闪游岛',[
     text('闪游岛是一个中文单机游戏站。选好游戏，点开就能玩。键鼠和触屏操作可在游戏上方查看。'),
-    text('游戏进度和收藏保存在当前浏览器中。实机预览录自游戏画面。')
+    text('《七号仓库》为第一人称射击游戏，建议使用键鼠。首屏视频录自游戏实机，模型与音效来源见游戏菜单「操作与署名」。'),
+    text('游戏进度和收藏保存在当前浏览器中。')
   ]);
   $('manual').onclick = () => {
     const game = launch?.game;
@@ -343,7 +324,7 @@
   };
   $('shrink').onclick = $('full').onclick;
   async function readObject(url, options={}, controller=new AbortController()) {
-    const timer = setTimeout(() => controller.abort(),12000);
+    const timer = setTimeout(() => controller.abort(),25000);
     try {
       const response = await fetch(url, {
         credentials:'omit',redirect:'error',signal:controller.signal,...options
@@ -378,6 +359,7 @@
     const run = {game, abort:new AbortController()};
     launch = run;
     $('home').hidden = true;
+    cinema.sync();
     $('player').hidden = false;
     $('toast').hidden = true;
     $('playing').textContent = game.title;
@@ -479,7 +461,7 @@
       const added = updated.filter(g => !gamesById(g.id));
       all = updated;
       revision = tag;
-      setCarousel();
+      setShowcase();
       $('notice').hidden = true;
       window.onhashchange = route;
       if (initial) route();

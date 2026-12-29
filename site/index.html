@@ -4,12 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d0f14">
-  <meta name="description" content="闪游岛，一座点开就能玩的中文单机游戏岛。">
+  <meta name="description" content="进入《七号仓库》，在封锁的港区执行夜航行动。闪游岛原创第一人称射击游戏，浏览器直接开玩。">
   <meta name="game-catalog" content="./library/catalog.json">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>闪游岛 · 发现游戏</title>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="showcase.css">
+  <script src="showcase.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -34,24 +36,30 @@
       </div>
     </header>
     <main class="wrap">
-      <section id="hero" aria-label="精选游戏" aria-roledescription="轮播" hidden>
-        <div id="stage"></div>
+      <section id="hero" aria-label="七号仓库" hidden>
+        <div id="stage" aria-hidden="true"></div>
         <div class="hero-copy">
-          <div class="kicker"><svg><use href="icons.svg#flash"/></svg>精选推荐</div>
-          <h1 id="feature-name" aria-live="polite" aria-atomic="true"></h1>
+          <div class="kicker"><i class="stripes"></i>闪游岛原创<span id="version"></span></div>
+          <h1 id="feature-name"><img src="warehouse.svg" alt="七号仓库"></h1>
           <div id="tags"></div>
           <p id="blurb"></p>
           <div id="hero-actions">
             <button id="start" class="primary"><svg><use href="icons.svg#play"/></svg>立即开玩</button>
-            <button id="preview" class="glass"><svg><use href="icons.svg#film"/></svg>实机预览</button>
+            <button id="preview" class="glass"><svg><use href="icons.svg#film"/></svg>观看预告</button>
             <button id="keep" class="glass like" aria-label="收藏"><svg><use href="icons.svg#heart"/></svg></button>
           </div>
         </div>
-        <div class="selector">
-          <div id="dots"></div>
-          <button id="prev" aria-label="上一个推荐"><svg><use href="icons.svg#left"/></svg></button>
-          <button id="next" aria-label="下一个推荐"><svg><use href="icons.svg#right"/></svg></button>
+        <div class="selector" role="group" aria-label="实机镜头">
+          <div class="reel-controls">
+            <button id="motion" aria-label="暂停背景视频"><svg><use href="icons.svg#pause"/></svg></button>
+            <span id="scene-name"></span>
+            <span class="scene-count" aria-hidden="true"><b id="scene-number"></b> / 04</span>
+            <button id="prev" aria-label="上个镜头"><svg><use href="icons.svg#left"/></svg></button>
+            <button id="next" aria-label="下个镜头"><svg><use href="icons.svg#right"/></svg></button>
+          </div>
+          <div id="deck"></div>
         </div>
+        <button id="explore"><svg><use href="icons.svg#down"/></svg>更多游戏</button>
       </section>
       <section id="shelf" aria-labelledby="section-title" hidden>
         <div class="shelf-head">

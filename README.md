@@ -2,9 +2,17 @@
 
 [进入游戏大厅](https://jaguarliuu.github.io/flash-isle/) · [查看发布进度](https://github.com/jaguarliuu/flash-isle/actions/workflows/pages.yml)
 
-中文单机小游戏，打开浏览器即可游玩。收藏、最近记录和本地成绩保存在当前浏览器。
+首推 [《七号仓库》V3.1](https://jaguarliuu.github.io/flash-isle/#play/warehouse-07)。在封锁的港区夺回机密数据，或者先去训练场练习射击和翻越。向下滚动可找到休闲小游戏。收藏、最近记录和本地成绩保存在当前浏览器。
 
-## 添加游戏
+首页的四段实机视频静音轮播，可以点击卡片、用方向键或左右滑动来切换。开启系统的减少动态效果设置时，首页默认显示静态画面。点击“立即开玩”后才下载约 47 MB 的 Unity 游戏文件。建议使用支持 WebGL 2 的浏览器。
+
+## 七号仓库
+
+[warehouse](warehouse/) 存放网页版运行文件、预告片和首页镜头。发布时会校验游戏分块解压后的长度和 SHA-256。网址中的游戏编号保持不变，版本更新时资源路径自动更换。
+
+枪械与动画使用 [r4m 的 HK 416 A7](https://sketchfab.com/3d-models/hk-416-a7-free-download-a16768f0ffa24737a4fe324a411cfbd9) 和 [BURNER 的 HK416 A7 FPS ANIMATION](https://sketchfab.com/3d-models/hk-416-a7-fps-animation-9c05037d7d114ff28a82d8a83003b2bd)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。游戏调整了材质、镜头、动画分段、服装和蒙皮。
+
+## 添加休闲小游戏
 
 1. 将经审核、拥有发布权的 UTF-8 单文件 HTML 放入 [games](games/) 顶层。样式、脚本和素材请内嵌。支持中文文件名。
 2. 提交到 `main`。也可以在 GitHub 网页的 `games` 目录选择 **Add file → Upload files**，上传后提交。
