@@ -1,0 +1,97 @@
+// Build without executing any game code or installing dependencies.
+import {createHash} from 'node:crypto';
+import {lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, rmSync} from 'node:fs';
+import {dirname, extname, join, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const validID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
+const root = dirname(fileURLToPath(import.meta.url));
+const shell = ['index.html','app.js','style.css','icons.svg','mark.svg','avatar.svg','cover.svg'];
+const decoder = new TextDecoder('utf-8',{fatal:true});
+const decode = bytes => decoder.decode(bytes);
+const defaults = {version:'1.0',genre:'其他',description:'单人游戏，打开即可游玩。'};
+const check = (ok,message) => { if (!ok) throw Error(message); };
+
+function read(path,limit=96*1024*1024) {
+  const st=lstatSync(path);
+  check(st.isFile() && st.size>0 && st.size<=limit,'需要非空、大小合规的普通文件 '+path);
+  return readFileSync(path);
+}
+export function collect(folder) {
+  const files = new Map();
+  const ids = new Set();
+  const items = [];
+  check(lstatSync(folder).isDirectory(),'游戏目录无效');
+  const names = new Set(readdirSync(folder).sort());
+  for (const name of names) {
+    if (name.startsWith('.') || !/\.html$/i.test(name)) continue;
+    const stem=name.slice(0,-5);
+    const fail=why => {throw Error(name+' · '+why);};
+    if (!stem.trim() || /[\\/\x00-\x1f]/.test(stem)) fail('文件名无效');
+    const sibling=stem+'.json';
+    const meta=names.has(sibling) ? JSON.parse(decode(read(join(folder,sibling),65536))) : {};
+    if (!meta || typeof meta!=='object' || Array.isArray(meta)) fail('游戏资料需要 JSON 对象');
+    for (const k of ['hidden','featured']) {
+      if (k in meta && typeof meta[k]!=='boolean') fail(k+' 必须是布尔值');
+    }
+    if (meta.hidden) continue;
+    const norm=stem.normalize('NFC').toLowerCase();
+    const id=meta.id ?? (validID.test(norm) ? norm : 'game-'+sha(norm).slice(0,12));
+    if (typeof id!=='string' || !validID.test(id) || ids.has(id)) fail('编号无效或重复');
+    ids.add(id);
+    const html=read(join(folder,name));
+    const page=decode(html);
+    if (!/<(?:!doctype\s+html|html|head|body|canvas|script|div|main)\b/i.test(page)) fail('需要一个可运行的 HTML 文件');
+    const fromTitle=page.slice(0,32768).match(/<title\b[^>]*>([^<]+)<\/title\s*>/i)?.[1].trim();
+    const {title,genre,description,version,tags,controls=[],featured=false,order=1000} =
+      {...defaults,title:fromTitle || stem,...meta};
+    for (const [k,v,max] of [['title',title,50],['genre',genre,12],['description',description,160]]) {
+      if (typeof v!=='string' || !v.trim() || v.length>max) fail(k+' 不能为空或超长');
+    }
+    if (typeof version!=='string' || !/^[a-z0-9][a-z0-9._-]{0,23}$/i.test(version)) fail('版本号格式有误');
+    if (!Number.isSafeInteger(order)) fail('order 需要是整数');
+    const labels=tags ?? [genre,'单机'];
+    if (!Array.isArray(labels) || labels.length>4 || labels.some(t=>typeof t!=='string' || t.length>22)) fail('标签格式有误');
+    if (!Array.isArray(controls) || controls.some(r=>!Array.isArray(r)||r.length!==2||r.some(v=>typeof v!=='string'))) fail('操作说明格式有误');
+    const entry='games/'+id+'/'+sha(html).slice(0,16)+'/index.html';
+    files.set(entry,html);
+    const row={id,title,genre,description,version,featured,tags:labels,controls,entry,bytes:html.length};
+    const media={cover:['.webp','.png','.jpg'],thumb:['.sm.webp'],banner:['.wide.webp'],bannerSm:['.wide-sm.webp'],preview:['.mp4']};
+    for (const [field,suffixes] of Object.entries(media)) {
+      const src=suffixes.map(ext=>stem+ext).find(file=>names.has(file));
+      if (!src) continue;
+      const body=read(join(folder,src));
+      const url='art/'+id+'-'+field+'-'+sha(body).slice(0,16)+extname(src);
+      files.set(url,body);
+      row[field]=url;
+    }
+    items.push({order,row});
+  }
+  const games=items.sort((a,b)=>a.order-b.order).map(i=>i.row);
+  check(games.length>0,'没有可发布的游戏，已停止发布');
+  return {files,games};
+}
+
+function build() {
+  const {files,games}=collect(join(root,'games'));
+  const output=new Map([...files].map(([file,bytes])=>['library/'+file,bytes]));
+  check(lstatSync(join(root,'site')).isDirectory(),'网站目录无效');
+  for (const file of shell) output.set(file,read(join(root,'site',file)));
+  output.set('library/catalog.json',Buffer.from(JSON.stringify({schema:1,games},null,2)+'\n'));
+  const size=[...output.values()].reduce((n,b)=>n+b.length,0);
+  check(size<1e9,'站点超过 GitHub Pages 的 1 GB 上限');
+  const dir=join(root,'dist');
+  if (existsSync(dir)) {
+    check(lstatSync(dir).isDirectory() && existsSync(join(dir,'library/catalog.json')),'请改用空的构建目录');
+    rmSync(dir,{recursive:true});
+  }
+  for (const [key,body] of output) {
+    const dest=join(dir,key);
+    mkdirSync(dirname(dest),{recursive:true});
+    writeFileSync(dest,body);
+  }
+  console.log(games.length+' 款游戏、'+output.size+' 个文件、'+size+' 字节');
+  for (const g of games) console.log(g.id,g.title);
+}
+if (process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) build();

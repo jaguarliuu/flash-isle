@@ -1,0 +1,37 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {collect} from './build.mjs';
+
+test('单个 HTML 可上架，支持中文与改版，隐藏游戏不会输出到站点', t=>{
+  const folder=mkdtempSync(join(tmpdir(),'isle-'));
+  t.after(()=>rmSync(folder,{recursive:true,force:true}));
+  const put=(key,data)=>writeFileSync(join(folder,key),data);
+  put('a.html','<html><title>A</title></html>');
+  const html='<!doctype html><title>星辰</title><canvas></canvas>';
+  put('新游戏.html',html);
+  put('私人笔记.txt','不应发布');
+  put('.draft.html',html);
+  const v1=collect(folder);
+  assert.equal(v1.games.length,2);
+  assert.equal(v1.files.size,2);
+  const first=v1.games[1];
+  assert.equal(first.title,'星辰');
+  assert.equal(v1.files.get(first.entry).toString(),html);
+  put('新游戏.html',html+' ');
+  put('新游戏.json','{"genre":"冒险","title":"星辰 2"}');
+  const next=collect(folder).games[1];
+  assert.equal(next.title,'星辰 2');
+  assert.equal(first.id,next.id);
+  assert.notEqual(first.entry,next.entry);
+  put('新游戏.json','{"hidden":true}');
+  assert.equal(collect(folder).files.size,1);
+  put('新游戏.json','{"id":"a"}');
+  assert.throws(()=>collect(folder),/重复/);
+  put('新游戏.json','{"id":"../escape"}');
+  assert.throws(()=>collect(folder),/无效/);
+  put('新游戏.json','{');
+  assert.throws(()=>collect(folder),SyntaxError);
+});

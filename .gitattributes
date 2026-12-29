@@ -1,0 +1,6 @@
+* text=auto eol=lf
+games/*.html -text
+*.mp4 binary
+*.jpg binary
+*.webp binary
+*.png binary

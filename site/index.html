@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0f14">
+  <meta name="description" content="闪游岛，一座点开就能玩的中文单机游戏岛。">
+  <meta name="game-catalog" content="./library/catalog.json">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>闪游岛 · 发现游戏</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div id="home">
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="#discover" aria-label="闪游岛首页"><img src="mark.svg" alt="">闪游岛</a>
+        <nav aria-label="主要页面">
+          <a href="#discover" aria-current="page">发现游戏</a>
+          <a href="#recent">最近玩过</a>
+          <a href="#saved">我的收藏</a>
+        </nav>
+        <div class="tools">
+          <div class="search" role="search">
+            <button id="magnify" aria-label="搜索游戏"><svg><use href="icons.svg#search"/></svg></button>
+            <input type="search" id="search" maxlength="48" autocomplete="off" placeholder="搜索游戏" aria-label="搜索游戏或类型" aria-keyshortcuts="/">
+            <kbd>/</kbd>
+            <button id="erase" aria-label="清除搜索" hidden><svg><use href="icons.svg#close"/></svg></button>
+          </div>
+          <button id="profile" aria-label="本机玩家" aria-haspopup="dialog" title="本机玩家"><img class="avatar" src="avatar.svg" alt=""><svg><use href="icons.svg#down"/></svg></button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="hero" aria-label="精选游戏" aria-roledescription="轮播" hidden>
+        <div id="stage"></div>
+        <div class="hero-copy">
+          <div class="kicker"><svg><use href="icons.svg#flash"/></svg>精选推荐</div>
+          <h1 id="feature-name" aria-live="polite" aria-atomic="true"></h1>
+          <div id="tags"></div>
+          <p id="blurb"></p>
+          <div id="hero-actions">
+            <button id="start" class="primary"><svg><use href="icons.svg#play"/></svg>立即开玩</button>
+            <button id="preview" class="glass"><svg><use href="icons.svg#film"/></svg>实机预览</button>
+            <button id="keep" class="glass like" aria-label="收藏"><svg><use href="icons.svg#heart"/></svg></button>
+          </div>
+        </div>
+        <div class="selector">
+          <div id="dots"></div>
+          <button id="prev" aria-label="上一个推荐"><svg><use href="icons.svg#left"/></svg></button>
+          <button id="next" aria-label="下一个推荐"><svg><use href="icons.svg#right"/></svg></button>
+        </div>
+      </section>
+      <section id="shelf" aria-labelledby="section-title" hidden>
+        <div class="shelf-head">
+          <h2><i class="stripes"></i><span id="section-title">游戏库</span></h2>
+          <div id="filters" role="group" aria-label="游戏分类"></div>
+          <button id="clear" class="subtle" hidden><svg><use href="icons.svg#trash"/></svg>清空记录</button>
+        </div>
+        <div id="games"></div>
+        <div id="empty" class="placeholder" hidden>
+          <svg><use href="icons.svg#search"/></svg>
+          <h3></h3><p></p>
+          <button class="soft" id="reset">返回发现</button>
+        </div>
+      </section>
+      <div id="notice" class="placeholder" role="status">
+        <noscript>请开启浏览器的 JavaScript 功能后再来玩。</noscript>
+        <div class="loader"></div>
+        <h3>正在打开游戏库</h3>
+        <p></p><button id="retry" class="soft" hidden>重新加载</button>
+      </div>
+    </main>
+    <footer class="wrap"><div><img src="mark.svg" alt="">闪游岛</div><button id="about">关于本站</button></footer>
+  </div>
+  <main id="player" hidden>
+    <header>
+      <button id="leave" class="subtle"><svg><use href="icons.svg#back"/></svg><span>返回大厅</span></button>
+      <span class="separator"></span>
+      <h1 id="playing"></h1>
+      <button id="manual" class="subtle" title="操作说明" aria-label="操作说明"><svg><use href="icons.svg#keyboard"/></svg><span>操作说明</span></button>
+      <button id="pin" class="like" aria-label="收藏"><svg><use href="icons.svg#heart"/></svg></button>
+      <a id="standalone" target="_blank" rel="noopener noreferrer" aria-label="在新标签页单独打开游戏" title="在新标签页单独打开游戏"><svg><use href="icons.svg#arrow"/></svg></a>
+      <button id="full" aria-label="全屏" title="全屏"><svg><use href="icons.svg#full"/></svg></button>
+    </header>
+    <section id="viewport" aria-label="正在游玩">
+      <button id="shrink" title="退出全屏" aria-label="退出全屏"><svg><use href="icons.svg#restore"/></svg></button>
+      <div class="placeholder" id="loading" role="status">
+        <div class="loader"></div><h3></h3><p></p><button id="again" class="soft" hidden>重新加载</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="video-dialog" aria-labelledby="clip-title">
+    <div class="dialog-bar"><h2 id="clip-title">实机预览</h2><button aria-label="关闭" data-close><svg><use href="icons.svg#close"/></svg></button></div>
+    <video id="film" controls playsinline preload="none"></video>
+    <p id="video-error" hidden>暂时无法播放这段视频。</p>
+    <div class="dialog-foot"><button class="primary" id="after-video"><svg><use href="icons.svg#play"/></svg>立即开玩</button></div>
+  </dialog>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="dialog-bar"><h2 id="panel-title"></h2><button aria-label="关闭" data-close><svg><use href="icons.svg#close"/></svg></button></div>
+    <div id="details"></div>
+    <div class="dialog-foot" id="decisions"></div>
+  </dialog>
+  <div role="status" aria-live="polite" id="toast" hidden></div>
+  <template id="card">
+    <article class="tile">
+      <button class="tile-main">
+        <span class="poster">
+          <img alt="" loading="lazy" decoding="async">
+          <span class="play-icon"><svg><use href="icons.svg#play"/></svg></span>
+        </span>
+        <strong></strong><span class="caption"></span>
+      </button>
+      <button class="save like" aria-label="收藏"><svg><use href="icons.svg#heart"/></svg></button>
+    </article>
+  </template>
+</body>
+</html>

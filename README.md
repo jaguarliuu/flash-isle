@@ -1,0 +1,31 @@
+# 闪游岛
+
+[进入游戏大厅](https://jaguarliuu.github.io/flash-isle/) · [查看发布进度](https://github.com/jaguarliuu/flash-isle/actions/workflows/pages.yml)
+
+中文单机小游戏，打开浏览器即可游玩。收藏、最近记录和本地成绩保存在当前浏览器。
+
+## 添加游戏
+
+1. 将经审核、拥有发布权的 UTF-8 单文件 HTML 放入 [games](games/) 顶层。样式、脚本和素材请内嵌。支持中文文件名。
+2. 提交到 `main`。也可以在 GitHub 网页的 `games` 目录选择 **Add file → Upload files**，上传后提交。
+3. GitHub Actions 会自动测试、生成清单并发布。工作流成功后刷新大厅，或者保持大厅在前台等待下次检查。缓存可能使更新略有延迟。
+
+一个 HTML 就能上架，默认取网页标题，缺少标题时用文件名。使用同名文件可以补充资料，例如 `月球漫步.html`、`月球漫步.webp`、`月球漫步.json` 和 `月球漫步.mp4`。封面推荐 16∶10。可选的 JSON 示例如下。
+
+```json
+{
+  "title": "月球漫步",
+  "genre": "冒险",
+  "tags": ["横版", "跳跃"],
+  "description": "跨过月坑，抵达补给站。",
+  "controls": [["空格", "跳跃"]],
+  "featured": false,
+  "order": 100
+}
+```
+
+同名更新会保留游戏编号，内容变化会生成新的资源地址。设置 `"hidden": true` 可从新发布的站点中移除游戏。仓库和提交历史仍然公开，禁止提交私密文件、账号凭证、未公开草稿或不受信任的代码。游戏在同一网站下运行，存档请使用独立键名。
+
+## 本地预览
+
+使用 Node.js 24，无须安装 npm 依赖。运行 `node --test test.mjs` 和 `node build.mjs`，再用 `python -m http.server 8000 --bind 127.0.0.1 --directory dist` 启动预览。仅发布自动生成的 `dist` 内容。
