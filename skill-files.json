@@ -1,0 +1,153 @@
+{
+  "fps-shooter": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "UPSTREAM.md",
+    "agents/openai.yaml",
+    "references/shooting-and-feel.md"
+  ],
+  "game-audio": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "assets/library/casual.zip",
+    "assets/library/creature.zip",
+    "assets/library/destroy.zip",
+    "assets/library/impact.zip",
+    "assets/library/index.json.gz",
+    "assets/library/life.zip",
+    "assets/library/liquid.zip",
+    "assets/library/magic.zip",
+    "assets/library/melee.zip",
+    "assets/library/move.zip",
+    "assets/library/object.zip",
+    "assets/library/ranged.zip",
+    "assets/library/reward.zip",
+    "assets/library/taxonomy.json",
+    "assets/library/ui.zip",
+    "assets/library/vehicle.zip",
+    "assets/synth/sfx_synth.js",
+    "assets/synth/synth_presets.json",
+    "references/cue-sheets.md",
+    "references/events.md",
+    "references/music-prompts.md",
+    "references/sfx-prompts.md",
+    "references/synth-presets.md",
+    "scripts/check_audio.py",
+    "scripts/check_music.html",
+    "scripts/find_sound.py",
+    "scripts/profiles.json",
+    "workflow.md"
+  ],
+  "game-feel": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "UPSTREAM.md",
+    "agents/openai.yaml",
+    "references/feedback-recipes.md"
+  ],
+  "game-vfx-flipbook": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "references/ambient-scene.md",
+    "references/beams-bolts.md",
+    "references/cameras.md",
+    "references/ground-decals.md",
+    "references/melee-trails.md",
+    "references/projectiles-explosions.md",
+    "references/smoke-dust-water.md",
+    "references/status-surfaces.md",
+    "scripts/atlas.mjs",
+    "scripts/vfx-webgl.js",
+    "scripts/vfx.js",
+    "workflow.md"
+  ],
+  "meshy-land-art": [
+    "NOTICE",
+    "SKILL.md",
+    "agents/openai.yaml",
+    "assets/Art1.png",
+    "assets/Art2.png",
+    "assets/Bay.png",
+    "assets/Lit.png",
+    "assets/Macro.png",
+    "assets/Wide.png",
+    "references/review.md",
+    "references/v3.md",
+    "scripts/check_pbr.py"
+  ],
+  "stylized-foliage": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "THIRD_PARTY_LICENSES.md",
+    "agents/openai.yaml",
+    "workflow.md"
+  ],
+  "unity-animation": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "UPSTREAM.md",
+    "agents/openai.yaml",
+    "references/blend-trees-and-ik.md"
+  ],
+  "unity-build-pipeline": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "UPSTREAM.md",
+    "agents/openai.yaml",
+    "references/ci-build-script.md"
+  ],
+  "unity-build-size": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "UPSTREAM.md",
+    "agents/openai.yaml",
+    "references/gltf-textures.md",
+    "references/platform-android.md",
+    "references/platform-desktop-steam.md",
+    "references/platform-ios.md",
+    "references/platform-web.md",
+    "scripts/build_report.py",
+    "scripts/check_unity_build_size.py"
+  ],
+  "unity-input-system": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "UPSTREAM.md",
+    "agents/openai.yaml",
+    "references/rebinding.md"
+  ],
+  "unity-physics": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "UPSTREAM.md",
+    "agents/openai.yaml",
+    "references/physics-2d.md",
+    "references/raycasting-and-joints.md"
+  ],
+  "unity-scriptableobjects": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "UPSTREAM.md",
+    "agents/openai.yaml",
+    "references/event-channels.md"
+  ],
+  "voxel-destruction-budget": [
+    "LICENSE",
+    "NOTICE",
+    "SKILL.md",
+    "agents/openai.yaml"
+  ]
+}

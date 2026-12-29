@@ -8,6 +8,18 @@
 
 首页的四段实机视频静音轮播，可以点击卡片、用方向键或左右滑动来切换。开启系统的减少动态效果设置时，首页默认显示静态画面。点击“立即开玩”后才下载约 47 MB 的 Unity 游戏文件。建议使用支持 WebGL 2 的浏览器。
 
+## 游戏开发技能库
+
+[浏览技能、复制安装指令或下载 ZIP](https://jaguarliuu.github.io/flash-isle/skills.html) · [查看技能文件](.agents/skills/)
+
+仓库内置 13 个游戏开发技能，另外还有本项目专用的 `$flash-isle-dev`。克隆后用 Codex 打开仓库根目录，输入 `$` 选择技能即可。想在别的项目中使用时，把所选技能解压到该项目的 `.agents/skills/`。保留原文件夹结构，先查阅来源说明和脚本，避免覆盖已有的同名技能。
+
+- 美术、特效和声音可从 `$meshy-land-art`、`$game-vfx-flipbook`、`$stylized-foliage`、`$game-audio` 开始。V3 附 6 张对照图和材质检查器。音效轻量版包含 512 个源索引标注为 CC0 的短音效，详见[音效说明](.agents/skills/game-audio/SKILL.md)。
+- 射击和动作包括 `$fps-shooter`、`$game-feel`、`$unity-animation`、`$voxel-destruction-budget`。Unity 工程另有输入、物理、配置管理、Web 构建与体积优化五项。
+- 四项 Meshy 适配技能保留 MIT 许可和来源，八项 [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/2edd54a2af7234030770e862b155057df79988be) 适配技能保留 Apache 2.0 许可和 NOTICE。V3 样板的使用范围见[说明](.agents/skills/meshy-land-art/NOTICE)。各技能按各自许可使用。
+
+维护技能时，修改仓库内的 `.agents/skills/<名称>/`。新增文件还需更新 [发布文件清单](skill-files.json)，新增技能还需补充 [目录资料](skills.mjs) 和 `.gitignore`。构建会为单项和整包生成有版本区分的 ZIP 与 SHA-256 校验值。下载包按技能目录组织，网站不会在访问首页时下载这些包。
+
 ## 七号仓库
 
 [warehouse](warehouse/) 存放网页版运行文件、预告片和首页镜头。发布时会校验游戏分块解压后的长度和 SHA-256。网址中的游戏编号保持不变，版本更新时资源路径自动更换。

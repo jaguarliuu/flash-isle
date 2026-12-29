@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛 · 射击反馈"
+  short_description: "调校 Unity 枪感、后坐、镜头晃动、枪口特效和命中音效"
+  default_prompt: "请用 $game-feel 分析连射画面过晃、枪声延迟与命中反馈重复。"

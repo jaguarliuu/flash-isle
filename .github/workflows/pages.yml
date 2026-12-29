@@ -26,6 +26,7 @@ jobs:
         run: |
           node --check site/app.js
           node --check site/showcase.js
+          node --check site/skills.js
           node --check warehouse/range.js
           node --test test.mjs
           node build.mjs

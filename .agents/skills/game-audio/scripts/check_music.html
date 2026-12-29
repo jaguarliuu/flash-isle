@@ -1,0 +1,166 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>music-check: running</title>
+<!--
+Measure a generated music track where it will be played: in the game's own page.
+
+Copy this file next to the game's index.html (public/), open
+
+  check_music.html?file=audio/music-level.mp3&bpm=120&bars=28
+
+in the game's preview and read the JSON on the page (also window.musicCheck, and the page title
+becomes "music-check: ok", "usable" or "redo"). bpm and bars are what the prompt asked for; give
+seconds=56 instead when the prompt had no bars. Delete the file before the game ships.
+
+It decodes the file the way the game will (MP3, WAV, Ogg), so the numbers include the MP3's
+padding. You cannot hear the track; this says whether it has the shape a loop needs: the length
+asked for, sound from its first bar, no fade at its end, a steady level, the tempo asked for, and
+where to put the loop points. It cannot tell whether the tune is good or fits the game: ask the
+person that.
+-->
+<style>
+  body { font: 13px/1.5 ui-monospace, Menlo, monospace; margin: 16px; background: #111; color: #ddd; }
+  pre { white-space: pre-wrap; }
+</style>
+<pre id="result">measuring…</pre>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const file = q.get("file");
+  const bpmAsked = parseFloat(q.get("bpm")) || null;
+  const bars = parseFloat(q.get("bars")) || null;
+  const wantSeconds = parseFloat(q.get("seconds")) || (bpmAsked && bars ? bars * 240 / bpmAsked : null);
+  const out = { file, asked: { bpm: bpmAsked, bars, seconds: wantSeconds && +wantSeconds.toFixed(2) } };
+  const finish = (verdict) => {
+    out.verdict = verdict;
+    window.musicCheck = out;
+    document.title = "music-check: " + verdict;
+    document.getElementById("result").textContent = JSON.stringify(out, null, 1);
+    console.log("music-check", JSON.stringify(out));
+  };
+  if (!file) { out.error = "give ?file=<path to the track>"; return finish("redo"); }
+  let audio;
+  try {
+    const bytes = await (await fetch(file)).arrayBuffer();
+    audio = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(bytes);
+  } catch (e) { out.error = "could not load or decode: " + e.message; return finish("redo"); }
+
+  // One channel: the mean of all.
+  const rate = audio.sampleRate, n = audio.length, x = new Float32Array(n);
+  for (let c = 0; c < audio.numberOfChannels; c++) {
+    const d = audio.getChannelData(c);
+    for (let i = 0; i < n; i++) x[i] += d[i] / audio.numberOfChannels;
+  }
+  const db = (v) => 20 * Math.log10(v + 1e-9);
+  let peak = 0, sum = 0, clipped = 0;
+  for (let i = 0; i < n; i++) { const a = Math.abs(x[i]); if (a > peak) peak = a; sum += x[i] * x[i]; if (a >= 0.999) clipped++; }
+  const rms = Math.sqrt(sum / Math.max(1, n));
+  // Level every 10 ms.
+  const hop = Math.round(rate / 100), frames = Math.floor(n / hop), level = new Float32Array(frames);
+  for (let f = 0; f < frames; f++) { let s = 0; for (let i = f * hop; i < (f + 1) * hop; i++) s += x[i] * x[i]; level[f] = Math.sqrt(s / hop); }
+  const top = level.reduce((a, b) => Math.max(a, b), 1e-9);
+  let first = 0; while (first < frames && level[first] < 0.003 * top) first++;
+  let last = frames - 1; while (last > first && level[last] < 0.003 * top) last--;
+  const seconds = n / rate, lead = first / 100, trail = (frames - 1 - last) / 100;
+  // The longest silence inside the track.
+  let gap = 0, run = 0;
+  for (let f = first; f <= last; f++) { if (level[f] < 0.003 * top) { run++; gap = Math.max(gap, run); } else run = 0; }
+  // Tempo: the lag at which the rises in level repeat best, 60 to 180 BPM. It can read half or double.
+  const rise = new Float32Array(frames - 1); let mean = 0;
+  for (let f = 1; f < frames; f++) { rise[f - 1] = Math.max(0, Math.log10(level[f] ** 2 + 1e-9) - Math.log10(level[f - 1] ** 2 + 1e-9)); mean += rise[f - 1]; }
+  mean /= Math.max(1, rise.length); for (let i = 0; i < rise.length; i++) rise[i] -= mean;
+  const corr = (lag) => { let s = 0; for (let i = 0; i + lag < rise.length; i++) s += rise[i] * rise[i + lag]; return s / (rise.length - lag); };
+  let bpmMeasured = null;
+  if (rise.length > 800) {
+    let best = -1e9, bestLag = 0;
+    for (let lag = 33; lag <= 100; lag++) { const s = corr(lag) + 0.5 * corr(2 * lag); if (s > best) { best = s; bestLag = lag; } }
+    bpmMeasured = +(6000 / bestLag).toFixed(1);
+  }
+  // Level bar by bar, with the tempo asked for (or the measured one).
+  const bpm = bpmAsked || bpmMeasured, barSeconds = bpm ? 240 / bpm : null, barLevel = [];
+  if (barSeconds) {
+    for (let t = lead; t + barSeconds <= seconds - trail + 0.05; t += barSeconds) {
+      let s = 0, c = 0;
+      for (let f = Math.round(t * 100); f < Math.round((t + barSeconds) * 100) && f < frames; f++) { s += level[f] ** 2; c++; }
+      barLevel.push(+db(Math.sqrt(s / Math.max(1, c))).toFixed(1));
+    }
+  }
+  const sorted = [...barLevel].sort((a, b) => a - b), median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
+  // The last beat of every bar. A loop's last bar plays on like the others; an ending holds a chord or stops.
+  let lastBeatDrop = null;
+  if (barSeconds && barLevel.length >= 4) {
+    const beats = [];
+    for (let k = 0; k < barLevel.length; k++) {
+      const t1 = lead + (k + 1) * barSeconds, t0 = t1 - barSeconds / 4; let q = 0, c = 0;
+      for (let f = Math.round(t0 * 100); f < Math.round(t1 * 100) && f < frames; f++) { q += level[f] ** 2; c++; }
+      beats.push(db(Math.sqrt(q / Math.max(1, c))));
+    }
+    const others = beats.slice(0, -1).sort((a, b) => a - b);
+    lastBeatDrop = +(beats[beats.length - 1] - others[Math.floor(others.length / 2)]).toFixed(1);
+  }
+
+  out.measure = {
+    seconds: +seconds.toFixed(2), sample_rate: rate, channels: audio.numberOfChannels,
+    lead_silence_ms: Math.round(lead * 1000), trail_silence_ms: Math.round(trail * 1000),
+    rms_db: +db(rms).toFixed(1), peak_db: +db(peak).toFixed(1), clip_share: +(clipped / Math.max(1, n)).toFixed(5),
+    longest_gap_s: +(gap / 100).toFixed(2), bpm_measured: bpmMeasured, bars_found: barLevel.length,
+    bar_level_db: barLevel, bar_level_median_db: median, last_beat_against_other_bars_db: lastBeatDrop,
+  };
+
+  const checks = {};
+  const put = (name, result, measured, fix) => { checks[name] = result === "pass" ? { result, measured } : { result, measured, fix }; };
+  put("not_silent", db(rms) > -50 ? "pass" : "fail", `RMS ${db(rms).toFixed(1)} dBFS`, "the track is empty: generate again");
+  put("not_clipped", clipped / n <= 0.0005 ? "pass" : clipped / n <= 0.01 ? "warn" : "fail", `${(100 * clipped / n).toFixed(2)}% of samples at full scale`, "it distorts: generate again");
+  if (wantSeconds) {
+    const off = Math.abs(seconds - wantSeconds);
+    put("length", off <= 1 ? "pass" : off <= 0.2 * wantSeconds ? "warn" : "fail", `${seconds.toFixed(1)} s against ${wantSeconds.toFixed(1)} s asked`,
+      "loop by the bar inside the file (loop_plan), not the whole file; more than a fifth off, generate again");
+  }
+  if (bpmAsked && bpmMeasured) {
+    const near = Math.min(...[0.5, 1, 2].map((f) => Math.abs(bpmMeasured - bpmAsked * f) / (bpmAsked * f)));
+    put("tempo", near <= 0.04 ? "pass" : "warn", `about ${bpmMeasured} BPM measured against ${bpmAsked} asked (may read half or double)`,
+      "the bars will not last what you computed: loop the whole track with a crossfade (loop_plan.crossfade) instead of by the bar");
+  }
+  put("starts_at_once", lead <= 0.15 ? "pass" : lead <= 1 ? "warn" : "fail", `${Math.round(lead * 1000)} ms of silence before the music`, "start the loop after it (loop_plan.start)");
+  put("ends_at_once", trail <= 0.15 ? "pass" : "warn", `${Math.round(trail * 1000)} ms of silence after the music`,
+    "the track stops before the file does, so it has an ending: the loop ends a bar early (loop_plan)");
+  if (barLevel.length >= 4) {
+    const firstBar = barLevel[0], lastBar = barLevel[barLevel.length - 1], spread = sorted[sorted.length - 1] - sorted[0];
+    put("no_intro", firstBar >= median - 3 ? "pass" : "warn", `first bar ${firstBar} dB, median bar ${median} dB`,
+      "it starts thin: the loop starts at the first bar within 3 dB of the median (loop_plan)");
+    put("no_fade_out", lastBar >= median - 3 ? "pass" : "warn", `last bar ${lastBar} dB, median bar ${median} dB`,
+      "it fades or ends: the loop ends at the last bar within 3 dB of the median (loop_plan)");
+    put("ends_in_flow", lastBeatDrop >= -6 ? "pass" : "warn", `the last beat is ${lastBeatDrop} dB against the same beat of the other bars`,
+      "the last bar is a final hit, not a bar that leads back: the loop leaves it out (loop_plan)");
+    put("steady", spread <= 8 ? "pass" : "warn", `bars differ by up to ${spread.toFixed(1)} dB`,
+      "a loud and a quiet part alternate: fine for a tune with sections, tiring under long play; ask for \"steady energy\" if it should be even");
+  } else {
+    const endDb = db(level[Math.max(first, last - 30)] / top);
+    put("no_fade_out", endDb > -25 ? "pass" : "warn", `its end is ${endDb.toFixed(1)} dB under its loudest`, "it fades out: end the loop before the fade");
+  }
+  put("no_gap", gap / 100 <= 1 ? "pass" : "warn", `longest silence inside: ${(gap / 100).toFixed(2)} s`, "a hole in a loop reads as the music stopping: generate again, or loop a part without it");
+  out.checks = checks;
+
+  // Where to loop: whole bars, from the first full-level bar to the last, never past the sound.
+  const tempoRead = !checks.tempo || checks.tempo.result === "pass";
+  if (barSeconds && barLevel.length >= 4 && tempoRead) {
+    let a = 0; while (a < barLevel.length - 2 && barLevel[a] < median - 3) a++;
+    let b = barLevel.length - 1;
+    if (lastBeatDrop < -6 && b > a + 1) b--;                                  // an ending bar is left out
+    while (b > a + 1 && barLevel[b] < median - 3) b--;
+    let count = b + 1 - a;
+    if (count >= 8) count -= count % 4;                                       // phrases are four bars long
+    const start = lead + a * barSeconds, end = start + count * barSeconds;
+    out.loop_plan = { by: "bars", bars: count, start: +start.toFixed(3), end: +Math.min(end, seconds - trail).toFixed(3),
+      crossfade: 0.03, note: "set source.loopStart and loopEnd to these: whole bars at full level, a multiple of four" };
+  } else {
+    out.loop_plan = { by: "file", start: +lead.toFixed(3), end: +(seconds - trail).toFixed(3), crossfade: 0.25,
+      note: "no beat to go by (expected for music without drums): play two sources and crossfade the end of one into the start of the next" };
+  }
+  // Under the effects: effects in the library sit at -20 dBFS RMS; music six below that.
+  out.mix = { music_bus_gain: +Math.min(1, Math.max(0.1, 10 ** ((-26 - db(rms)) / 20))).toFixed(2),
+    note: "the gain that puts this track at -26 dBFS RMS, 6 dB under the library's effects" };
+  const results = Object.values(checks).map((c) => c.result);
+  finish(results.includes("fail") ? "redo" : results.includes("warn") ? "usable" : "ok");
+})();
+</script>

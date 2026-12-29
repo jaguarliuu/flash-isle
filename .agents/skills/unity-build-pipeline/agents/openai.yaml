@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛 · 网页构建与验收"
+  short_description: "处理 Unity Web 打包、构建入口、裁剪、黑屏和浏览器验收"
+  default_prompt: "请用 $unity-build-pipeline 排查构建成功但网页黑屏、加载失败或无法操作。"

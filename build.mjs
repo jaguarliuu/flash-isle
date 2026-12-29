@@ -1,6 +1,7 @@
 // Build without executing any game code or installing dependencies.
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
+import {publishSkills} from './skills.mjs';
 import {lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync, existsSync, rmSync} from 'node:fs';
 import {dirname, extname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -116,6 +117,8 @@ function build() {
   const output=new Map([...files].map(([file,bytes])=>['library/'+file,bytes]));
   check(lstatSync(join(root,'site')).isDirectory(),'网站目录无效');
   for (const file of shell) output.set(file,read(join(root,'site',file)));
+  for (const file of ['skills.html','skills.css','skills.js','kits.svg']) output.set(file,read(join(root,'site',file)));
+  publishSkills(root, output);
   output.set('library/catalog.json',Buffer.from(JSON.stringify({schema:1,games},null,2)+'\n'));
   const size=[...output.values()].reduce((n,b)=>n+b.length,0);
   check(size<1e9,'站点超过 GitHub Pages 的 1 GB 上限');

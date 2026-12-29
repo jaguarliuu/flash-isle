@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛 · 第一人称射击"
+  short_description: "设计与排查 Unity 射速、弹量、开镜灵敏度和射线命中"
+  default_prompt: "请用 $fps-shooter 检查连续射击掉速、贴墙误命中和切屏补射。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏特效"
+  short_description: "按现有渲染器制作 Three.js 序列帧、粒子、闪电与攻击特效"
+  default_prompt: "请用 $game-vfx-flipbook 检查当前项目渲染器，推荐适合的命中特效模块。"

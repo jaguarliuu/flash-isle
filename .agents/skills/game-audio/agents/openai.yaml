@@ -1,0 +1,4 @@
+interface:
+  display_name: "游戏音效"
+  short_description: "为游戏事件匹配本地音效，检查音频文件并接入音量与静音控制"
+  default_prompt: "请用 $game-audio 查找三款适合拾取金币的短音效，仅列出候选。"

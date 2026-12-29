@@ -1,0 +1,4 @@
+interface:
+  display_name: "体素破坏预算"
+  short_description: "按材料耐久、攻击形状和伤害预算计算体素破坏并检查边缘命中"
+  default_prompt: "请用 $voxel-destruction-budget 检查软硬材料混合时破坏预算是否守恒。"

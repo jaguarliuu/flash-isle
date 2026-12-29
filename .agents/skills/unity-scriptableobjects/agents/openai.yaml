@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛 · 武器与游戏配置"
+  short_description: "管理 Unity ScriptableObject 配置、资产引用与运行时状态"
+  default_prompt: "请用 $unity-scriptableobjects 检查多把武器共享弹量、配置污染和事件重复订阅。"

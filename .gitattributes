@@ -5,3 +5,5 @@ games/*.html -text
 *.webp binary
 *.png binary
 *.bin binary
+*.zip binary
+*.gz binary

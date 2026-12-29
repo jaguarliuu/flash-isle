@@ -1,0 +1,4 @@
+interface:
+  display_name: "风格化植被"
+  short_description: "为网页三维场景设计风吹草地、花海、卡通树木、落叶和远景细节"
+  default_prompt: "请用 $stylized-foliage 分析草地远处闪烁的原因并给出优化建议。"

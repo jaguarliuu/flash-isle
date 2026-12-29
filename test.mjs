@@ -4,6 +4,45 @@ import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {collect} from './build.mjs';
+import {publishSkills} from './skills.mjs';
+import {fileURLToPath} from 'node:url';
+import {inflateRawSync, crc32} from 'node:zlib';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+
+test('技能单包与整包的文件都和公开清单一致，不包含项目专用技能',()=>{
+  const root=fileURLToPath(new URL('.',import.meta.url));
+  const allowed=JSON.parse(readFileSync(join(root,'skill-files.json'),'utf8'));
+  const output=new Map();
+  const {items,bundle}=publishSkills(root,output);
+  assert.ok(items.length>0);
+  assert.ok(!items.some(x=>x.id==='flash-isle-dev'));
+  for(const item of [...items,bundle]){
+    const zip=output.get(item.url);
+    assert.equal(createHash('sha256').update(zip).digest('hex'),item.sha256);
+    const expected=new Set((item.id?[item.id]:Object.keys(allowed)).flatMap(id=>allowed[id].map(file=>id+'/'+file)));
+    const end=zip.length-22;
+    assert.equal(zip.readUInt32LE(end),0x06054b50);
+    assert.equal(zip.readUInt16LE(end+10),expected.size);
+    let cursor=zip.readUInt32LE(end+16);
+    for(let i=0;i<item.files;i++){
+      assert.equal(zip.readUInt32LE(cursor),0x02014b50);
+      const n=zip.readUInt16LE(cursor+28);
+      const name=zip.toString('utf8',cursor+46,cursor+46+n);
+      assert.ok(expected.delete(name),name);
+      const offset=zip.readUInt32LE(cursor+42);
+      assert.equal(zip.toString('utf8',offset+30,offset+30+n),name);
+      const start=offset+30+n;
+      const bytes=zip.subarray(start,start+zip.readUInt32LE(cursor+20));
+      const raw=zip.readUInt16LE(cursor+10)===8?inflateRawSync(bytes):bytes;
+      assert.equal(crc32(raw),zip.readUInt32LE(cursor+16));
+      assert.ok(raw.equals(readFileSync(join(root,'.agents/skills',name))),name);
+      cursor+=46+n;
+    }
+    assert.equal(cursor,end);
+    assert.equal(expected.size,0);
+  }
+});
 
 test('单个 HTML 可上架，支持中文与改版，隐藏游戏不会输出到站点', t=>{
   const folder=mkdtempSync(join(tmpdir(),'isle-'));

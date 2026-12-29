@@ -1,0 +1,2110 @@
+{
+ "_about": "The library's event vocabulary. zh: the name shown to people. say: the words a game's code or a request uses for this sound; a query word found here (by stem: birds = bird) resolves to the event, the first four words counting for more. Materials (wood, grass) and feeling words (soft, cheerful) are not listed: they are tags and wishes. use: when a game needs it. A file's event is given by classify.py's rules; an event that is not listed here can be stored but not found by name. near: the events to fall back on when this one has nothing that passes the filters; a stand-in, said as such. kinds: true marks an event that gathers different things (animals, spoken words, win sounds); a request word that names one of them must then be carried by the sound's own tags, and generic lists the words that name no kind. same: inside a kinds event, the words that mean one kind (cat, meow, purr); a sound tagged with one is taken to carry them all.",
+ "ui.click": {
+  "zh": "界面点击",
+  "say": [
+   "click",
+   "tap",
+   "select",
+   "press",
+   "button",
+   "pick",
+   "choose",
+   "tick",
+   "blip",
+   "beep",
+   "menu",
+   "ui",
+   "interface",
+   "ok"
+  ],
+  "use": "any button or menu choice; the most played sound of a game, so short and quiet"
+ },
+ "ui.hover": {
+  "zh": "悬停与移动选项",
+  "say": [
+   "hover",
+   "rollover",
+   "move",
+   "scroll",
+   "navigate",
+   "focus",
+   "highlight",
+   "cursor"
+  ],
+  "use": "moving between choices before choosing",
+  "near": [
+   "ui.click"
+  ]
+ },
+ "ui.confirm": {
+  "zh": "确认与提示",
+  "say": [
+   "confirm",
+   "accept",
+   "yes",
+   "notify",
+   "notification",
+   "question",
+   "prompt",
+   "message",
+   "hint",
+   "ready",
+   "good",
+   "correct",
+   "right",
+   "check",
+   "done",
+   "fixed",
+   "save",
+   "saved",
+   "unlock",
+   "unlocked",
+   "deliver",
+   "served",
+   "serve",
+   "checkpoint",
+   "progress"
+  ],
+  "use": "a choice was accepted, or the game tells the player something",
+  "near": [
+   "ui.tone",
+   "ui.click"
+  ]
+ },
+ "ui.error": {
+  "zh": "错误与拒绝",
+  "say": [
+   "error",
+   "wrong",
+   "nope",
+   "no",
+   "deny",
+   "denied",
+   "invalid",
+   "bad",
+   "refuse",
+   "locked",
+   "cant",
+   "miss",
+   "buzz",
+   "fail",
+   "negative",
+   "incorrect",
+   "blocked",
+   "stuck",
+   "soldout",
+   "reject",
+   "rejected",
+   "uhoh",
+   "oops",
+   "buzzer"
+  ],
+  "use": "the action is not allowed or the answer is wrong",
+  "near": [
+   "ui.tone"
+  ]
+ },
+ "ui.open": {
+  "zh": "打开面板",
+  "say": [
+   "open",
+   "popup",
+   "show",
+   "expand",
+   "maximize",
+   "appear",
+   "panel"
+  ],
+  "use": "a panel, menu or dialog appears",
+  "near": [
+   "ui.click"
+  ]
+ },
+ "ui.close": {
+  "zh": "关闭与返回",
+  "say": [
+   "close",
+   "back",
+   "cancel",
+   "hide",
+   "dismiss",
+   "minimize",
+   "exit",
+   "undo"
+  ],
+  "use": "a panel closes or the player goes back",
+  "near": [
+   "ui.click"
+  ]
+ },
+ "ui.toggle": {
+  "zh": "开关",
+  "say": [
+   "toggle",
+   "switch",
+   "checkbox",
+   "flip",
+   "turn",
+   "rotate",
+   "lever",
+   "swap",
+   "mode"
+  ],
+  "use": "a setting or a part flips between two states",
+  "near": [
+   "ui.click",
+   "object.switch"
+  ]
+ },
+ "ui.drop": {
+  "zh": "放下",
+  "say": [
+   "drop",
+   "place",
+   "put",
+   "set",
+   "snap",
+   "slot",
+   "stamp",
+   "stack"
+  ],
+  "use": "an item or piece is set down in the interface",
+  "near": [
+   "impact.soft",
+   "impact.plastic"
+  ]
+ },
+ "ui.pause": {
+  "zh": "暂停与继续",
+  "say": [
+   "pause",
+   "resume",
+   "unpause"
+  ],
+  "use": "the game pauses or resumes",
+  "near": [
+   "ui.confirm"
+  ]
+ },
+ "ui.tone": {
+  "zh": "提示音与音阶",
+  "say": [
+   "tone",
+   "beep",
+   "note",
+   "scale",
+   "chirp",
+   "bleep",
+   "signal",
+   "countdown",
+   "combo",
+   "streak"
+  ],
+  "use": "a plain pitched tone; a run of them rising is a combo or a countdown"
+ },
+ "ui.timer": {
+  "zh": "时钟滴答",
+  "say": [
+   "tick",
+   "tock",
+   "clock",
+   "timer",
+   "ticking",
+   "second",
+   "metronome",
+   "countdown",
+   "hurry",
+   "time"
+  ],
+  "use": "time is running, usually near its end",
+  "near": [
+   "ui.click",
+   "ui.tone"
+  ]
+ },
+ "ui.type": {
+  "zh": "打字",
+  "say": [
+   "type",
+   "typing",
+   "keyboard",
+   "key",
+   "keystroke",
+   "text",
+   "keypress",
+   "typewriter"
+  ],
+  "use": "text appears letter by letter, or the player types"
+ },
+ "reward.coin": {
+  "zh": "金币",
+  "say": [
+   "coin",
+   "coins",
+   "gold",
+   "money",
+   "cash",
+   "buy",
+   "sell",
+   "purchase",
+   "pay",
+   "earn",
+   "collect",
+   "treasure",
+   "loot",
+   "score",
+   "points",
+   "prize",
+   "sale",
+   "tally",
+   "register",
+   "kaching"
+  ],
+  "use": "money or points picked up or spent",
+  "near": [
+   "reward.item",
+   "reward.gem"
+  ]
+ },
+ "reward.gem": {
+  "zh": "宝石",
+  "say": [
+   "gem",
+   "crystal",
+   "jewel",
+   "diamond",
+   "ruby",
+   "shard"
+  ],
+  "use": "a precious pick-up",
+  "near": [
+   "reward.coin",
+   "reward.item"
+  ]
+ },
+ "reward.item": {
+  "zh": "拾取道具",
+  "say": [
+   "pickup",
+   "pick",
+   "collect",
+   "grab",
+   "item",
+   "get",
+   "take",
+   "equip",
+   "found",
+   "key"
+  ],
+  "use": "the player takes an object",
+  "near": [
+   "reward.coin",
+   "reward.pop"
+  ]
+ },
+ "reward.pop": {
+  "zh": "啵的一声",
+  "say": [
+   "pop",
+   "bloop",
+   "plop",
+   "match",
+   "clear",
+   "merge",
+   "bubble",
+   "burst",
+   "balloon",
+   "cork",
+   "pluck"
+  ],
+  "use": "a match, a merge or a bubble: the small satisfying reward of casual games",
+  "near": [
+   "reward.item",
+   "liquid.bubble"
+  ]
+ },
+ "reward.powerup": {
+  "zh": "强化与升级",
+  "say": [
+   "powerup",
+   "power",
+   "upgrade",
+   "levelup",
+   "level",
+   "boost",
+   "bonus",
+   "star",
+   "special",
+   "charge",
+   "heal",
+   "buff",
+   "sparkle",
+   "shine",
+   "perfect",
+   "reward",
+   "glitter",
+   "skill",
+   "ability",
+   "crit",
+   "life",
+   "lifeup",
+   "oneup"
+  ],
+  "use": "the player gets stronger or reaches a milestone",
+  "near": [
+   "magic.cast",
+   "jingle.generic"
+  ]
+ },
+ "jingle.win": {
+  "zh": "胜利短句",
+  "say": [
+   "win",
+   "won",
+   "victory",
+   "fanfare",
+   "complete",
+   "success",
+   "cheer",
+   "finish",
+   "goal",
+   "clear",
+   "tada",
+   "celebrate",
+   "congratulations",
+   "happy",
+   "confetti",
+   "applause",
+   "applaud",
+   "crowd",
+   "hooray",
+   "yay",
+   "parade",
+   "great",
+   "survived",
+   "solve",
+   "solved",
+   "levelup"
+  ],
+  "use": "a level or the game is won: a sting, not music",
+  "near": [
+   "jingle.generic",
+   "reward.powerup"
+  ],
+  "kinds": true,
+  "generic": [
+   "win",
+   "won",
+   "victory",
+   "complete",
+   "success",
+   "finish",
+   "goal",
+   "clear",
+   "tada",
+   "celebrate",
+   "congratulations",
+   "happy",
+   "great",
+   "survived",
+   "solve",
+   "solved",
+   "parade"
+  ],
+  "same": {
+   "applause": [
+    "applaud",
+    "clap",
+    "clapping"
+   ],
+   "cheer": [
+    "yay",
+    "hooray",
+    "cheering"
+   ]
+  }
+ },
+ "jingle.lose": {
+  "zh": "失败短句",
+  "say": [
+   "lose",
+   "lost",
+   "gameover",
+   "fail",
+   "failure",
+   "defeat",
+   "dead",
+   "died",
+   "sad",
+   "over",
+   "loss",
+   "boo",
+   "aww",
+   "wilt"
+  ],
+  "use": "the level or a life is lost",
+  "near": [
+   "jingle.generic"
+  ],
+  "kinds": true,
+  "generic": [
+   "lose",
+   "lost",
+   "gameover",
+   "fail",
+   "failure",
+   "defeat",
+   "dead",
+   "died",
+   "sad",
+   "over",
+   "loss",
+   "wilt"
+  ]
+ },
+ "jingle.generic": {
+  "zh": "短乐句",
+  "say": [
+   "jingle",
+   "sting",
+   "stinger",
+   "flourish",
+   "motif",
+   "intro",
+   "start",
+   "round"
+  ],
+  "use": "a short played phrase for a change of state; five instrument sets"
+ },
+ "move.jump": {
+  "zh": "跳",
+  "say": [
+   "jump",
+   "hop",
+   "leap",
+   "bounce",
+   "boing",
+   "spring",
+   "pounce"
+  ],
+  "use": "the character leaves the ground",
+  "near": [
+   "object.spring",
+   "move.whoosh"
+  ]
+ },
+ "move.land": {
+  "zh": "落地",
+  "say": [
+   "land",
+   "landing",
+   "touchdown",
+   "landed",
+   "ground"
+  ],
+  "use": "the character comes back to the ground",
+  "near": [
+   "impact.soft",
+   "move.footstep"
+  ]
+ },
+ "move.footstep": {
+  "zh": "脚步",
+  "say": [
+   "step",
+   "steps",
+   "footstep",
+   "walk",
+   "run",
+   "foot",
+   "walking",
+   "running"
+  ],
+  "use": "each step; choose by ground and play its takes in turn"
+ },
+ "move.whoosh": {
+  "zh": "风声与挥动",
+  "say": [
+   "whoosh",
+   "swish",
+   "swoosh",
+   "swing",
+   "throw",
+   "toss",
+   "dash",
+   "launch",
+   "fly",
+   "flap",
+   "swipe",
+   "slide",
+   "air",
+   "woosh",
+   "flick",
+   "sweep",
+   "brush",
+   "slip",
+   "dodge",
+   "whip",
+   "wipe",
+   "eject",
+   "whirl",
+   "spin"
+  ],
+  "use": "something moves fast through air: a throw, a dash, a transition",
+  "near": [
+   "melee.swing"
+  ]
+ },
+ "move.climb": {
+  "zh": "攀爬",
+  "say": [
+   "climb",
+   "ladder",
+   "stairs"
+  ],
+  "use": "going up a ladder or stairs"
+ },
+ "move.fall": {
+  "zh": "坠落",
+  "say": [
+   "fall",
+   "falling",
+   "drop",
+   "descend",
+   "plummet"
+  ],
+  "use": "a long fall, usually a falling pitch",
+  "near": [
+   "move.whoosh"
+  ]
+ },
+ "impact.generic": {
+  "zh": "一般撞击",
+  "say": [
+   "hit",
+   "bump",
+   "knock",
+   "impact",
+   "bonk",
+   "thud",
+   "thump",
+   "slam",
+   "thwack",
+   "smack",
+   "collide",
+   "strike",
+   "clack",
+   "clunk",
+   "thunk",
+   "tack",
+   "clatter",
+   "poke",
+   "catch",
+   "caught"
+  ],
+  "use": "two things meet and the material does not matter",
+  "near": [
+   "melee.punch",
+   "impact.wood"
+  ]
+ },
+ "impact.soft": {
+  "zh": "软物落下",
+  "say": [
+   "thud",
+   "plop",
+   "cushion",
+   "pillow",
+   "flop",
+   "thump",
+   "putdown"
+  ],
+  "use": "something soft or small is set down or lands",
+  "near": [
+   "move.land",
+   "ui.drop"
+  ]
+ },
+ "impact.wood": {
+  "zh": "木头撞击",
+  "say": [
+   "wood",
+   "wooden",
+   "plank",
+   "crate",
+   "knock",
+   "table",
+   "stick",
+   "log"
+  ],
+  "use": "wood is struck or knocked"
+ },
+ "impact.metal": {
+  "zh": "金属撞击",
+  "say": [
+   "metal",
+   "clang",
+   "clank",
+   "clink",
+   "iron",
+   "steel",
+   "tin",
+   "pan",
+   "anvil",
+   "pipe"
+  ],
+  "use": "metal is struck"
+ },
+ "impact.glass": {
+  "zh": "玻璃",
+  "say": [
+   "glass",
+   "clink",
+   "bottle",
+   "ting",
+   "crystal",
+   "ice"
+  ],
+  "use": "glass is tapped or touched, without breaking"
+ },
+ "impact.stone": {
+  "zh": "石头",
+  "say": [
+   "stone",
+   "rock",
+   "pebble",
+   "gravel",
+   "dig",
+   "mining",
+   "brick",
+   "boulder",
+   "rumble",
+   "quake"
+  ],
+  "use": "stone is struck, dug or rolled"
+ },
+ "impact.plate": {
+  "zh": "盘碟锅碗",
+  "say": [
+   "plate",
+   "dish",
+   "dishes",
+   "pot",
+   "bowl",
+   "cup",
+   "ceramic",
+   "cutlery"
+  ],
+  "use": "kitchenware knocks together"
+ },
+ "impact.bell": {
+  "zh": "铃与钟",
+  "say": [
+   "bell",
+   "chime",
+   "ding",
+   "gong",
+   "ring",
+   "tink",
+   "triangle",
+   "ping",
+   "doorbell",
+   "sparkle",
+   "twinkle",
+   "glint"
+  ],
+  "use": "a struck bell: a pleasant marker of an event"
+ },
+ "impact.plastic": {
+  "zh": "塑料",
+  "say": [
+   "plastic",
+   "toy",
+   "lego",
+   "brick",
+   "click",
+   "snap"
+  ],
+  "use": "light plastic parts touch",
+  "near": [
+   "ui.click",
+   "impact.wood"
+  ]
+ },
+ "destroy.explosion": {
+  "zh": "爆炸",
+  "say": [
+   "explosion",
+   "explode",
+   "boom",
+   "blast",
+   "bang",
+   "bomb",
+   "burst",
+   "firework",
+   "detonate",
+   "kaboom"
+  ],
+  "use": "something blows up"
+ },
+ "destroy.glass_break": {
+  "zh": "玻璃碎",
+  "say": [
+   "shatter",
+   "smash",
+   "break",
+   "glass",
+   "window",
+   "crack"
+  ],
+  "use": "glass breaks"
+ },
+ "destroy.wood_break": {
+  "zh": "木头断裂",
+  "say": [
+   "break",
+   "crack",
+   "snap",
+   "splinter",
+   "crate",
+   "smash",
+   "wood"
+  ],
+  "use": "wood breaks: crates, planks, branches"
+ },
+ "destroy.rock_break": {
+  "zh": "石块崩裂",
+  "say": [
+   "crumble",
+   "break",
+   "rock",
+   "stone",
+   "rubble",
+   "collapse"
+  ],
+  "use": "stone breaks or falls apart"
+ },
+ "destroy.metal_crash": {
+  "zh": "金属倒塌",
+  "say": [
+   "crash",
+   "clatter",
+   "metal",
+   "collapse",
+   "junk"
+  ],
+  "use": "metal objects fall in a heap",
+  "near": [
+   "impact.metal"
+  ]
+ },
+ "destroy.generic_break": {
+  "zh": "破碎",
+  "say": [
+   "break",
+   "smash",
+   "crunch",
+   "crush",
+   "destroy",
+   "snip",
+   "cut",
+   "chop",
+   "tear"
+  ],
+  "use": "something is broken and the material is not known",
+  "near": [
+   "destroy.wood_break",
+   "destroy.glass_break",
+   "destroy.rock_break"
+  ]
+ },
+ "melee.swing": {
+  "zh": "挥空",
+  "say": [
+   "swing",
+   "swipe",
+   "slash",
+   "attack",
+   "miss",
+   "whoosh"
+  ],
+  "use": "a weapon cuts the air before it hits",
+  "near": [
+   "move.whoosh"
+  ]
+ },
+ "melee.punch": {
+  "zh": "拳脚命中",
+  "say": [
+   "punch",
+   "kick",
+   "hit",
+   "smack",
+   "slap",
+   "fight",
+   "blow",
+   "bash",
+   "club"
+  ],
+  "use": "a body is hit by a fist, a foot or a blunt thing",
+  "near": [
+   "impact.generic"
+  ]
+ },
+ "melee.blade": {
+  "zh": "刀剑",
+  "say": [
+   "sword",
+   "blade",
+   "slash",
+   "slice",
+   "stab",
+   "clash",
+   "knife",
+   "chop",
+   "cut",
+   "parry",
+   "block"
+  ],
+  "use": "a blade hits flesh, a shield or another blade"
+ },
+ "melee.draw": {
+  "zh": "拔刀",
+  "say": [
+   "draw",
+   "unsheathe",
+   "sheath",
+   "sheathe",
+   "equip",
+   "ready"
+  ],
+  "use": "a weapon is drawn or put away"
+ },
+ "ranged.gunshot": {
+  "zh": "枪声",
+  "say": [
+   "shot",
+   "shoot",
+   "gun",
+   "gunshot",
+   "fire",
+   "pistol",
+   "rifle",
+   "shotgun",
+   "bullet",
+   "pew"
+  ],
+  "use": "a firearm fires",
+  "near": [
+   "ranged.cannon"
+  ]
+ },
+ "ranged.laser": {
+  "zh": "激光",
+  "say": [
+   "laser",
+   "zap",
+   "blaster",
+   "beam",
+   "phaser",
+   "pew",
+   "ray",
+   "plasma"
+  ],
+  "use": "an energy weapon fires"
+ },
+ "ranged.cannon": {
+  "zh": "炮",
+  "say": [
+   "cannon",
+   "missile",
+   "rocket",
+   "mortar",
+   "launch",
+   "artillery",
+   "liftoff"
+  ],
+  "use": "a heavy weapon fires",
+  "near": [
+   "destroy.explosion"
+  ]
+ },
+ "ranged.bow": {
+  "zh": "弓箭",
+  "say": [
+   "bow",
+   "arrow",
+   "twang",
+   "release",
+   "quiver",
+   "crossbow",
+   "bowstring",
+   "archery"
+  ],
+  "use": "an arrow is drawn, released or lands"
+ },
+ "ranged.reload": {
+  "zh": "换弹",
+  "say": [
+   "reload",
+   "cock",
+   "magazine",
+   "clip",
+   "load",
+   "shotgun",
+   "shell",
+   "chamber",
+   "bolt"
+  ],
+  "use": "a weapon is reloaded"
+ },
+ "ranged.empty": {
+  "zh": "空仓",
+  "say": [
+   "empty",
+   "dry",
+   "click",
+   "noammo",
+   "out"
+  ],
+  "use": "the trigger is pulled with nothing loaded",
+  "near": [
+   "ui.click",
+   "object.lock"
+  ]
+ },
+ "ranged.projectile": {
+  "zh": "飞行中的弹",
+  "say": [
+   "whistle",
+   "incoming",
+   "grenade",
+   "projectile",
+   "flyby"
+  ],
+  "use": "something flies toward its target"
+ },
+ "magic.cast": {
+  "zh": "施法",
+  "say": [
+   "magic",
+   "spell",
+   "cast",
+   "sparkle",
+   "twinkle",
+   "shimmer",
+   "glow",
+   "poof",
+   "puff",
+   "enchant",
+   "heal",
+   "buff",
+   "curse",
+   "ice",
+   "freeze",
+   "lightning",
+   "bloom",
+   "grow",
+   "unpoof",
+   "sparks",
+   "spark",
+   "fairy"
+  ],
+  "use": "a spell or anything that happens by magic",
+  "near": [
+   "reward.powerup",
+   "magic.teleport"
+  ]
+ },
+ "magic.fire": {
+  "zh": "火焰法术",
+  "say": [
+   "fire",
+   "fireball",
+   "flame",
+   "burn",
+   "ignite"
+  ],
+  "use": "fire is thrown or lit by magic",
+  "near": [
+   "ambience.fire"
+  ]
+ },
+ "magic.teleport": {
+  "zh": "传送",
+  "say": [
+   "teleport",
+   "warp",
+   "portal",
+   "blink",
+   "vanish",
+   "appear",
+   "transition",
+   "respawn",
+   "reveal",
+   "emerge",
+   "spawn"
+  ],
+  "use": "something disappears here and appears there"
+ },
+ "magic.field": {
+  "zh": "护盾与力场",
+  "say": [
+   "shield",
+   "forcefield",
+   "barrier",
+   "energy",
+   "field",
+   "aura"
+  ],
+  "use": "a protective field switches on, hums or is hit"
+ },
+ "life.hurt": {
+  "zh": "受伤",
+  "say": [
+   "hurt",
+   "damage",
+   "ouch",
+   "oof",
+   "pain",
+   "grunt",
+   "hit",
+   "injured",
+   "yell",
+   "scream",
+   "ow",
+   "bonked"
+  ],
+  "use": "the player or an enemy is hurt",
+  "near": [
+   "voice.effort",
+   "melee.punch"
+  ]
+ },
+ "life.death": {
+  "zh": "死亡",
+  "say": [
+   "death",
+   "die",
+   "dead",
+   "kill",
+   "killed",
+   "scream",
+   "defeat",
+   "destroyed"
+  ],
+  "use": "a character dies",
+  "near": [
+   "life.hurt"
+  ]
+ },
+ "life.low_health": {
+  "zh": "低血量警告",
+  "say": [
+   "warning",
+   "lowhealth",
+   "danger",
+   "alert",
+   "critical",
+   "hurry",
+   "warn",
+   "overheat",
+   "battery",
+   "urgent",
+   "impatient",
+   "tension"
+  ],
+  "use": "a repeating warning that something is about to be lost",
+  "near": [
+   "ambience.alarm",
+   "ui.tone",
+   "life.heartbeat"
+  ]
+ },
+ "life.heartbeat": {
+  "zh": "心跳",
+  "say": [
+   "heartbeat",
+   "pulse"
+  ],
+  "use": "tension: low health, a chase, a scare coming",
+  "near": [
+   "life.low_health"
+  ]
+ },
+ "object.door": {
+  "zh": "门",
+  "say": [
+   "door",
+   "gate",
+   "open",
+   "close",
+   "hatch",
+   "lid",
+   "drawer",
+   "shutter"
+  ],
+  "use": "a door, gate or lid opens or closes"
+ },
+ "object.lock": {
+  "zh": "锁",
+  "say": [
+   "lock",
+   "unlock",
+   "latch",
+   "bolt",
+   "click"
+  ],
+  "use": "a lock turns",
+  "near": [
+   "ui.click"
+  ]
+ },
+ "object.keys": {
+  "zh": "钥匙",
+  "say": [
+   "key",
+   "keys",
+   "keyring"
+  ],
+  "use": "keys are handled"
+ },
+ "object.chest": {
+  "zh": "箱子",
+  "say": [
+   "chest",
+   "box",
+   "crate",
+   "treasure",
+   "open",
+   "container"
+  ],
+  "use": "a chest or box is opened",
+  "near": [
+   "object.door"
+  ]
+ },
+ "object.paper": {
+  "zh": "纸与书",
+  "say": [
+   "paper",
+   "page",
+   "book",
+   "flip",
+   "scroll",
+   "letter",
+   "note",
+   "rustle",
+   "crumple",
+   "unfold",
+   "fold"
+  ],
+  "use": "pages turn, paper is handled"
+ },
+ "object.inventory": {
+  "zh": "装备与背包",
+  "say": [
+   "cloth",
+   "leather",
+   "armor",
+   "bag",
+   "backpack",
+   "inventory",
+   "equip",
+   "bottle",
+   "beads",
+   "chainmail",
+   "rustle"
+  ],
+  "use": "things are put on, taken off or moved in a bag"
+ },
+ "object.chain": {
+  "zh": "链条",
+  "say": [
+   "chain",
+   "rattle",
+   "winch",
+   "shackle"
+  ],
+  "use": "a chain moves"
+ },
+ "object.spring": {
+  "zh": "弹簧",
+  "say": [
+   "spring",
+   "boing",
+   "bounce",
+   "twang",
+   "wobble",
+   "stretch",
+   "elastic",
+   "rubber",
+   "windup",
+   "pull",
+   "sproing"
+  ],
+  "use": "something springs or bounces: also a cartoon jump"
+ },
+ "object.creak": {
+  "zh": "吱呀",
+  "say": [
+   "creak",
+   "squeak",
+   "hinge",
+   "groan"
+  ],
+  "use": "old wood or a hinge complains"
+ },
+ "object.tool": {
+  "zh": "工具",
+  "say": [
+   "hammer",
+   "saw",
+   "tool",
+   "drill",
+   "wrench",
+   "build",
+   "repair",
+   "craft",
+   "workshop",
+   "dig",
+   "shovel",
+   "unscrew",
+   "screw",
+   "prune",
+   "cut"
+  ],
+  "use": "something is built or repaired",
+  "kinds": true,
+  "generic": [
+   "tool"
+  ]
+ },
+ "object.switch": {
+  "zh": "实体开关",
+  "say": [
+   "switch",
+   "lever",
+   "button",
+   "lamp",
+   "light"
+  ],
+  "use": "a physical switch is thrown",
+  "near": [
+   "ui.toggle",
+   "ui.click"
+  ]
+ },
+ "object.trap": {
+  "zh": "机关陷阱",
+  "say": [
+   "trap",
+   "spikes",
+   "spike",
+   "mechanism",
+   "snare"
+  ],
+  "use": "a trap springs",
+  "near": [
+   "impact.metal"
+  ]
+ },
+ "object.steam": {
+  "zh": "蒸汽",
+  "say": [
+   "steam",
+   "hiss",
+   "vent",
+   "pressure",
+   "spray"
+  ],
+  "use": "steam or gas escapes"
+ },
+ "object.eat": {
+  "zh": "吃",
+  "say": [
+   "eat",
+   "crunch",
+   "munch",
+   "bite",
+   "chew",
+   "drink",
+   "gulp",
+   "nom",
+   "tasty",
+   "yum",
+   "slurp",
+   "sip",
+   "snack",
+   "chomp",
+   "nibble"
+  ],
+  "use": "a character eats or drinks"
+ },
+ "object.other": {
+  "zh": "其他物件",
+  "say": [],
+  "use": "an everyday object with no better place"
+ },
+ "liquid.splash": {
+  "zh": "水花",
+  "say": [
+   "splash",
+   "water",
+   "plop",
+   "dive",
+   "pour",
+   "drip",
+   "swim",
+   "wave",
+   "leak",
+   "droplet",
+   "droplets",
+   "spill",
+   "splat",
+   "shower",
+   "wade",
+   "flood",
+   "squirt",
+   "drop",
+   "raindrop",
+   "puddle"
+  ],
+  "use": "something enters or moves water",
+  "near": [
+   "ambience.water"
+  ]
+ },
+ "liquid.bubble": {
+  "zh": "气泡与沸腾",
+  "say": [
+   "bubble",
+   "bubbles",
+   "boil",
+   "fizz",
+   "gurgle",
+   "sizzle"
+  ],
+  "use": "bubbles rise or a liquid boils"
+ },
+ "liquid.slime": {
+  "zh": "黏液",
+  "say": [
+   "slime",
+   "squish",
+   "squelch",
+   "goo",
+   "mud",
+   "squeeze",
+   "slurp",
+   "wet"
+  ],
+  "use": "something wet and soft is pressed"
+ },
+ "creature.animal": {
+  "zh": "动物叫声",
+  "say": [
+   "meow",
+   "cat",
+   "bark",
+   "dog",
+   "bird",
+   "chirp",
+   "crow",
+   "frog",
+   "ribbit",
+   "quack",
+   "duck",
+   "sheep",
+   "baa",
+   "cow",
+   "moo",
+   "pig",
+   "oink",
+   "chicken",
+   "cluck",
+   "bee",
+   "buzz",
+   "mouse",
+   "squeak",
+   "owl",
+   "wolf",
+   "howl",
+   "seagull",
+   "horse",
+   "neigh",
+   "lion",
+   "bear",
+   "monkey",
+   "elephant",
+   "rooster",
+   "goat",
+   "parrot",
+   "purr",
+   "tweet",
+   "woof",
+   "squawk",
+   "deer",
+   "fox",
+   "giraffe",
+   "flamingo",
+   "octopus",
+   "crab",
+   "snail",
+   "squirrel",
+   "swan",
+   "tortoise",
+   "turtle",
+   "whale",
+   "butterfly",
+   "ladybug",
+   "ladybugs",
+   "dino",
+   "dinosaur",
+   "seal",
+   "cricket",
+   "rabbit",
+   "bunny",
+   "penguin",
+   "fish",
+   "shark",
+   "snake",
+   "spider",
+   "bat",
+   "dolphin",
+   "hoof",
+   "hive"
+  ],
+  "use": "an animal makes its call",
+  "kinds": true,
+  "generic": [
+   "animal",
+   "creature",
+   "pet",
+   "beast"
+  ],
+  "same": {
+   "cat": [
+    "meow",
+    "purr",
+    "kitten"
+   ],
+   "dog": [
+    "bark",
+    "woof",
+    "growl",
+    "snarl",
+    "puppy"
+   ],
+   "bird": [
+    "chirp",
+    "tweet",
+    "birds",
+    "birdsong"
+   ],
+   "frog": [
+    "ribbit",
+    "croak"
+   ],
+   "duck": [
+    "quack"
+   ],
+   "cow": [
+    "moo"
+   ],
+   "sheep": [
+    "baa",
+    "lamb"
+   ],
+   "pig": [
+    "oink"
+   ],
+   "chicken": [
+    "cluck",
+    "rooster",
+    "hen"
+   ],
+   "bee": [
+    "buzz",
+    "hive"
+   ],
+   "horse": [
+    "neigh",
+    "hoof",
+    "whinny"
+   ],
+   "wolf": [
+    "howl"
+   ],
+   "owl": [
+    "hoot"
+   ],
+   "mouse": [
+    "squeak"
+   ],
+   "seagull": [
+    "gull",
+    "squawk"
+   ],
+   "crow": [
+    "caw",
+    "raven"
+   ]
+  }
+ },
+ "creature.monster": {
+  "zh": "怪物",
+  "say": [
+   "monster",
+   "growl",
+   "grunt",
+   "snarl",
+   "zombie",
+   "ghost",
+   "goblin",
+   "ogre",
+   "beast",
+   "creature",
+   "alien",
+   "moan",
+   "hiss",
+   "dragon",
+   "orc",
+   "skeleton",
+   "demon",
+   "slime",
+   "tentacle",
+   "scare"
+  ],
+  "use": "an enemy creature is heard",
+  "kinds": true,
+  "generic": [
+   "monster",
+   "creature",
+   "enemy",
+   "beast"
+  ]
+ },
+ "creature.roar": {
+  "zh": "咆哮",
+  "say": [
+   "roar",
+   "boss",
+   "dragon",
+   "bellow"
+  ],
+  "use": "a large creature announces itself",
+  "near": [
+   "creature.monster"
+  ]
+ },
+ "creature.slime": {
+  "zh": "史莱姆",
+  "say": [
+   "slime",
+   "blob",
+   "jelly"
+  ],
+  "use": "a soft creature moves or is hit",
+  "near": [
+   "liquid.slime"
+  ]
+ },
+ "vehicle.car": {
+  "zh": "汽车引擎",
+  "say": [
+   "engine",
+   "car",
+   "kart",
+   "motor",
+   "rev",
+   "drive",
+   "race",
+   "train",
+   "truck",
+   "bus",
+   "tractor",
+   "lap"
+  ],
+  "use": "a ground vehicle runs; loop it and let its pitch follow speed",
+  "near": [
+   "vehicle.space",
+   "ambience.machine"
+  ]
+ },
+ "vehicle.brake": {
+  "zh": "刹车与打滑",
+  "say": [
+   "brake",
+   "skid",
+   "drift",
+   "tire",
+   "tyre",
+   "screech"
+  ],
+  "use": "tyres lose grip",
+  "near": []
+ },
+ "vehicle.horn": {
+  "zh": "喇叭",
+  "say": [
+   "horn",
+   "honk",
+   "beep",
+   "klaxon",
+   "whistle",
+   "referee"
+  ],
+  "use": "a vehicle's horn",
+  "near": [
+   "ambience.alarm"
+  ]
+ },
+ "vehicle.air": {
+  "zh": "飞行器",
+  "say": [
+   "helicopter",
+   "plane",
+   "propeller",
+   "rotor",
+   "aircraft"
+  ],
+  "use": "an aircraft runs"
+ },
+ "vehicle.space": {
+  "zh": "飞船引擎",
+  "say": [
+   "spaceship",
+   "thruster",
+   "engine",
+   "ship",
+   "rocket",
+   "hum"
+  ],
+  "use": "a spacecraft's engine: loop it"
+ },
+ "ambience.rain": {
+  "zh": "雨",
+  "say": [
+   "rain",
+   "raining",
+   "drizzle",
+   "storm",
+   "downpour",
+   "snowfall"
+  ],
+  "use": "a looping bed for a rainy place"
+ },
+ "ambience.thunder": {
+  "zh": "雷",
+  "say": [
+   "thunder",
+   "lightning",
+   "storm"
+  ],
+  "use": "a single thunderclap over a rain bed"
+ },
+ "ambience.wind": {
+  "zh": "风",
+  "say": [
+   "wind",
+   "breeze",
+   "gust",
+   "blizzard",
+   "air"
+  ],
+  "use": "a looping bed for an open or high place"
+ },
+ "ambience.water": {
+  "zh": "水声",
+  "say": [
+   "water",
+   "river",
+   "stream",
+   "waves",
+   "ocean",
+   "sea",
+   "beach",
+   "drip",
+   "waterfall",
+   "underwater"
+  ],
+  "use": "a looping bed for a place by water"
+ },
+ "ambience.nature": {
+  "zh": "自然",
+  "say": [
+   "forest",
+   "birds",
+   "crickets",
+   "night",
+   "jungle",
+   "meadow",
+   "leaves",
+   "nature",
+   "bird",
+   "birdsong",
+   "cricket",
+   "cicada",
+   "cicadas",
+   "frogs",
+   "garden",
+   "park",
+   "countryside"
+  ],
+  "use": "a looping bed for an outdoor place",
+  "near": [
+   "ambience.wind"
+  ],
+  "kinds": true,
+  "generic": [
+   "forest",
+   "nature",
+   "night",
+   "jungle",
+   "meadow",
+   "leaves",
+   "garden",
+   "park",
+   "countryside"
+  ],
+  "same": {
+   "birds": [
+    "bird",
+    "birdsong"
+   ],
+   "crickets": [
+    "cricket",
+    "cicada",
+    "cicadas"
+   ]
+  }
+ },
+ "ambience.fire": {
+  "zh": "火",
+  "say": [
+   "fire",
+   "campfire",
+   "fireplace",
+   "crackle",
+   "torch",
+   "burning",
+   "ember",
+   "embers",
+   "flare"
+  ],
+  "use": "a fire burns nearby"
+ },
+ "ambience.city": {
+  "zh": "城市",
+  "say": [
+   "city",
+   "street",
+   "traffic",
+   "crowd",
+   "market",
+   "construction",
+   "chatter",
+   "murmur",
+   "people",
+   "restaurant",
+   "cafe",
+   "stadium",
+   "audience",
+   "fairground"
+  ],
+  "use": "a looping bed for a town",
+  "near": [
+   "ambience.machine"
+  ],
+  "kinds": true,
+  "generic": [
+   "city",
+   "street",
+   "town"
+  ],
+  "same": {
+   "crowd": [
+    "chatter",
+    "murmur",
+    "people",
+    "audience"
+   ]
+  }
+ },
+ "ambience.machine": {
+  "zh": "机器底噪",
+  "say": [
+   "machine",
+   "computer",
+   "hum",
+   "factory",
+   "conveyor",
+   "generator",
+   "mechanical",
+   "gears",
+   "cog",
+   "valve",
+   "printer",
+   "mill",
+   "windmill",
+   "watermill",
+   "heater",
+   "fridge",
+   "motor",
+   "servo",
+   "robot"
+  ],
+  "use": "machinery runs in the background"
+ },
+ "ambience.alarm": {
+  "zh": "警报",
+  "say": [
+   "alarm",
+   "siren",
+   "alert",
+   "warning",
+   "klaxon"
+  ],
+  "use": "an alarm sounds"
+ },
+ "ambience.ambient": {
+  "zh": "氛围底噪",
+  "say": [
+   "ambience",
+   "ambient",
+   "atmosphere",
+   "drone",
+   "dungeon",
+   "cave",
+   "dark",
+   "eerie",
+   "room"
+  ],
+  "use": "a looping bed that sets a mood rather than a place"
+ },
+ "ambience.firework": {
+  "zh": "烟花",
+  "say": [
+   "fireworks",
+   "celebration"
+  ],
+  "use": "fireworks go on in the background"
+ },
+ "casual.card": {
+  "zh": "牌",
+  "say": [
+   "card",
+   "cards",
+   "deal",
+   "shuffle",
+   "flip",
+   "draw",
+   "deck",
+   "playing"
+  ],
+  "use": "cards are dealt, flipped or shuffled"
+ },
+ "casual.dice": {
+  "zh": "骰子",
+  "say": [
+   "dice",
+   "roll"
+  ],
+  "use": "dice are shaken or thrown"
+ },
+ "casual.chip": {
+  "zh": "筹码",
+  "say": [
+   "chip",
+   "chips",
+   "token",
+   "stack",
+   "bet"
+  ],
+  "use": "chips or tokens are stacked or pushed"
+ },
+ "music.percussion": {
+  "zh": "打击乐单音",
+  "say": [
+   "drum",
+   "snare",
+   "kick",
+   "hat",
+   "hihat",
+   "clap",
+   "tom",
+   "cymbal",
+   "percussion",
+   "beat"
+  ],
+  "use": "one hit of a drum kit: for rhythm games and for building a beat in code",
+  "kinds": true,
+  "generic": [
+   "percussion",
+   "drum",
+   "beat"
+  ]
+ },
+ "music.note": {
+  "zh": "乐器单音",
+  "say": [
+   "note",
+   "piano",
+   "guitar",
+   "harp",
+   "pluck",
+   "string",
+   "strings",
+   "bass",
+   "instrument",
+   "xylophone",
+   "marimba",
+   "flute",
+   "guzheng",
+   "organ",
+   "synth"
+  ],
+  "use": "one note or chord of an instrument: for a rhythm game, or to play a tune in code",
+  "kinds": true,
+  "generic": [
+   "note",
+   "instrument"
+  ]
+ },
+ "voice.announcer": {
+  "zh": "播报",
+  "say": [
+   "announcer",
+   "voice",
+   "ready",
+   "go",
+   "fight",
+   "round",
+   "winner",
+   "combo",
+   "congratulations"
+  ],
+  "use": "a spoken word marks a state: only in English",
+  "kinds": true,
+  "generic": [
+   "announcer",
+   "voice"
+  ]
+ },
+ "voice.character": {
+  "zh": "角色人声",
+  "say": [
+   "voice",
+   "laugh",
+   "shout",
+   "taunt",
+   "hello",
+   "huh",
+   "hmm",
+   "sigh",
+   "breath",
+   "sniff",
+   "inhale",
+   "yawn",
+   "snore",
+   "sleep",
+   "shrug",
+   "meh",
+   "whiff",
+   "cough",
+   "gasp",
+   "giggle",
+   "kiss",
+   "burp",
+   "sneeze"
+  ],
+  "use": "a character makes a vocal sound",
+  "kinds": true,
+  "generic": [
+   "voice",
+   "character"
+  ]
+ },
+ "voice.effort": {
+  "zh": "角色用力声",
+  "say": [
+   "effort",
+   "grunt",
+   "hup",
+   "strain",
+   "heave"
+  ],
+  "use": "the short vocal sound a character makes when it attacks, jumps, lands or lifts",
+  "near": [
+   "life.hurt",
+   "voice.character"
+  ]
+ },
+ "misc.synth": {
+  "zh": "合成杂音",
+  "say": [
+   "glitch",
+   "synth",
+   "noise",
+   "weird",
+   "static"
+  ],
+  "use": "an abstract synthetic sound"
+ },
+ "misc.unsorted": {
+  "zh": "未归类",
+  "say": [],
+  "use": "its name did not say what it is; found only by the words in its name"
+ },
+ "impact.ball": {
+  "zh": "球类",
+  "say": [
+   "ball",
+   "basketball",
+   "football",
+   "soccer",
+   "volleyball",
+   "tennis",
+   "dribble",
+   "kick",
+   "swish",
+   "net",
+   "rim",
+   "backboard",
+   "goalpost"
+  ],
+  "use": "a ball bounces, is kicked or hit, or goes through a net",
+  "near": [
+   "impact.soft",
+   "object.spring"
+  ]
+ },
+ "creature.insect": {
+  "zh": "昆虫",
+  "say": [
+   "insect",
+   "bee",
+   "fly",
+   "mosquito",
+   "wasp",
+   "moth",
+   "butterfly",
+   "beetle",
+   "swarm",
+   "wings",
+   "flutter",
+   "grasshopper",
+   "locust",
+   "cicada",
+   "dragonfly",
+   "hornet",
+   "bug"
+  ],
+  "use": "an insect buzzes or flutters past",
+  "near": [
+   "creature.animal"
+  ]
+ }
+}

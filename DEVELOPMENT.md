@@ -11,6 +11,8 @@
 
 仓库包含网站、单文件游戏、构建工具、[Codex 技能](.agents/skills/flash-isle-dev/SKILL.md)和《七号仓库》网页版运行包。Unity 工程、Blender 源文件、Codex 聊天、其他本机技能和浏览器存档不会随这次克隆同步。开发单 HTML 游戏无需安装 Unity、Blender，也无需腾讯云密钥。
 
+新电脑会一起获得 [13 个游戏开发技能](.agents/skills/) 和单独的项目技能。用 Codex 打开仓库后即可按需调用。输入 `$game-audio 为捡金币找三个音效候选` 可试用轻量音效库。后续在仓库目录里更新技能并推送，其他电脑拉取对应分支就能同步。机器上单独安装的同名副本需自行管理。若列表有重名，请按路径选仓库内的版本。其他项目可以从[技能库](https://jaguarliuu.github.io/flash-isle/skills.html)按需安装。
+
 ## 1. 新电脑只做一次
 
 安装 [Git](https://git-scm.com/downloads)、[Node.js 24](https://nodejs.org/dist/latest-v24.x/) 和浏览器。下面用 [Python 3](https://www.python.org/downloads/) 做预览，也可用已有的本地静态服务器。无需 `npm install`。想让 Codex 帮忙就同时安装并登录 Codex。

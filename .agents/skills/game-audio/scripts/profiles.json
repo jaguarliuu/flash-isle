@@ -1,0 +1,50 @@
+{
+  "_about": "What a sound of each event should measure like. seconds: [hard min, ok min, ok max, hard max]; outside ok is a warning, outside hard a failure. attack_ms: the longest rise a sound of this event may have. single: one burst of sound expected (a file with several is a multi-take recording). bright: true if a dull recording (95% of the energy under 4 kHz) is a fault for this event. Loops are judged on their seam instead of on length. The first matching key wins: the event itself, then its group, then _default.",
+  "_default": { "seconds": [0.03, 0.05, 3.0, 8.0], "single": false, "bright": false },
+
+  "ui": { "seconds": [0.01, 0.02, 0.6, 1.2], "attack_ms": 25, "single": true, "bright": true },
+  "ui.error": { "seconds": [0.03, 0.05, 0.8, 1.5], "attack_ms": 40, "single": false, "bright": false },
+  "ui.pause": { "seconds": [0.05, 0.1, 1.5, 3.0], "single": false, "bright": true },
+  "ui.tone": { "seconds": [0.03, 0.05, 1.5, 3.0], "single": false, "bright": false },
+
+  "reward": { "seconds": [0.04, 0.08, 1.2, 2.5], "attack_ms": 40, "single": false, "bright": true },
+  "reward.powerup": { "seconds": [0.08, 0.15, 2.0, 4.0], "single": false, "bright": false },
+
+  "move.jump": { "seconds": [0.04, 0.08, 0.8, 1.5], "attack_ms": 40, "single": true },
+  "move.land": { "seconds": [0.03, 0.05, 0.8, 1.5], "attack_ms": 30, "single": true },
+  "move.footstep": { "seconds": [0.03, 0.05, 0.6, 1.2], "attack_ms": 40, "single": true },
+  "move.whoosh": { "seconds": [0.08, 0.12, 1.5, 3.0], "single": true },
+  "move.climb": { "seconds": [0.03, 0.05, 1.5, 3.0] },
+  "move.fall": { "seconds": [0.1, 0.2, 2.5, 4.0] },
+
+  "melee": { "seconds": [0.04, 0.06, 1.5, 3.0], "attack_ms": 60 },
+  "melee.punch": { "seconds": [0.04, 0.06, 0.8, 1.5], "attack_ms": 25, "single": true },
+
+  "ranged": { "seconds": [0.04, 0.06, 1.5, 3.0], "attack_ms": 40 },
+  "ranged.cannon": { "seconds": [0.15, 0.25, 3.0, 5.0], "attack_ms": 40 },
+  "ranged.reload": { "seconds": [0.15, 0.25, 2.5, 4.0] },
+
+  "destroy.explosion": { "seconds": [0.15, 0.3, 4.0, 7.0], "attack_ms": 60 },
+  "destroy": { "seconds": [0.08, 0.12, 2.5, 5.0], "attack_ms": 60 },
+
+  "impact": { "seconds": [0.02, 0.04, 1.5, 3.0], "attack_ms": 30, "single": true },
+  "impact.bell": { "seconds": [0.1, 0.2, 4.0, 8.0], "attack_ms": 30, "single": true, "bright": true },
+
+  "liquid": { "seconds": [0.06, 0.1, 3.0, 6.0] },
+  "life.hurt": { "seconds": [0.04, 0.06, 1.2, 2.5] },
+  "life.death": { "seconds": [0.1, 0.2, 3.0, 5.0] },
+  "life.low_health": { "seconds": [0.1, 0.2, 6.0, 30.0] },
+
+  "object": { "seconds": [0.04, 0.06, 3.0, 6.0] },
+  "magic": { "seconds": [0.08, 0.12, 4.0, 7.0] },
+  "creature": { "seconds": [0.08, 0.12, 4.0, 8.0] },
+  "vehicle": { "seconds": [0.15, 0.3, 30.0, 60.0] },
+  "ambience": { "seconds": [0.5, 3.0, 60.0, 120.0] },
+  "jingle": { "seconds": [0.2, 0.3, 6.0, 12.0], "bright": false },
+  "casual": { "seconds": [0.03, 0.05, 2.0, 4.0] },
+  "voice": { "seconds": [0.15, 0.25, 4.0, 8.0] },
+  "music": { "seconds": [10.0, 20.0, 300.0, 600.0] },
+  "music.percussion": { "seconds": [0.02, 0.04, 1.5, 4.0], "attack_ms": 30, "single": true },
+  "music.note": { "seconds": [0.05, 0.1, 4.0, 8.0], "attack_ms": 60, "single": true },
+  "misc": { "seconds": [0.03, 0.05, 6.0, 30.0] }
+}

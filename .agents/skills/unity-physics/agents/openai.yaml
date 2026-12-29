@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛 · 物理与碰撞"
+  short_description: "排查 Unity 3D 碰撞层、角色阻挡、触发器和射线遮挡"
+  default_prompt: "请用 $unity-physics 定位玩家穿箱、射线打到自身和掩体漏判。"

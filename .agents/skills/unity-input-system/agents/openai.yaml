@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛 · 网页键鼠输入"
+  short_description: "配置 Unity Input System、鼠标锁定和浏览器焦点切换"
+  default_prompt: "请用 $unity-input-system 检查 Esc 解锁、切屏后卡键与恢复点击误开火。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛 · 手臂与换弹动画"
+  short_description: "检查 Unity 第一人称手臂、枪械骨架、动画同步和换弹打断"
+  default_prompt: "请用 $unity-animation 排查手指穿模、弹匣漂移和换弹后重复加弹。"

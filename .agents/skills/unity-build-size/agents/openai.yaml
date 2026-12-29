@@ -1,0 +1,4 @@
+interface:
+  display_name: "闪游岛 · 网页体积优化"
+  short_description: "分析 Unity Web 首次下载量、构建日志、贴图音频与加载耗时"
+  default_prompt: "请用 $unity-build-size 诊断网页首包过大并评估压缩后的画质与加载成本。"
