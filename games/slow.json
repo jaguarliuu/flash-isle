@@ -1,10 +1,11 @@
 {
   "id": "slow",
   "title": "提肛节奏大师 · 舒缓版",
-  "version": "1.0",
+  "version": "1.0.1",
+  "streamVideo": true,
   "order": 32,
   "genre": "节奏",
-  "description": "108 BPM 的原版跟拍视频，一分钟十二轮。",
+  "description": "跟着 108 BPM 的节拍走完一分钟十二轮。1080p 视频边播边加载，完整播放约 15 MB。",
   "tags": [
     "舒缓跟练",
     "一分钟",
