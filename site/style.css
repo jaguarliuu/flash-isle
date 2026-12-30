@@ -59,6 +59,7 @@ h2{gap:12px;font-size:clamp(23px,1.8vw,30px);font-weight:850;letter-spacing:.01e
 #filters svg{width:17px;height:17px}
 #filters button[aria-pressed=true]{background:#c5ff5420;color:var(--lime);font-weight:750}
 #games{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px clamp(15px,1.38vw,26px)}
+@media(min-width:1001px){#games.pc{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .tile{position:relative;min-width:0}
 .tile-main{display:block;text-align:left;width:100%;border-radius:13px}
 .tile-main strong,.caption{display:block;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
@@ -197,10 +198,10 @@ dialog[open]{animation:reveal .22s ease-out}
  h2{font-size:21px;gap:9px}
  .stripes{width:13px;border-left-width:5px;border-right-width:4px}
  .shelf-head{flex-wrap:wrap;gap:13px;margin-bottom:15px}
- #filters{width:100%;gap:8px}
- #filters button{background:#1c1f26;color:#c0c4cc;min-width:54px;padding:6px 13px;font-size:13px}
+ #filters{width:100%;gap:clamp(4px,1.35vw,8px)}
+ #filters button{background:#1c1f26;color:#c0c4cc;min-width:clamp(35px,11.6vw,54px);padding:6px 5px;font-size:13px}
  #games{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 13px}
- .tile-main strong{font-size:16px;margin-top:9px}
+ .tile-main strong{font-size:clamp(14px,4vw,16px);margin-top:9px;white-space:normal;word-break:keep-all;text-wrap:balance;overflow-wrap:anywhere}
  .caption{font-size:12px;margin-top:3px}
  .poster{border-radius:10px}
  .save{width:30px;height:30px;right:6px;top:6px}
@@ -210,8 +211,7 @@ dialog[open]{animation:reveal .22s ease-out}
 }
 @media(max-width:390px){
  #hero-actions .primary,#hero-actions .glass{font-size:13px;padding:0 10px}
- #filters{gap:5px}
- #filters button{min-width:48px;padding:5px 10px}
+ #filters button{padding:5px 4px}
  .caption{font-size:11px}
 }
 @media(max-width:348px){

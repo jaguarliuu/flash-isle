@@ -14,7 +14,148 @@ button:focus-visible{outline:1px dashed #c0e3f3}
 svg{position:absolute;inset:0}
 #target{filter:drop-shadow(0 0 6px #1fe2d7)}#pulse{filter:drop-shadow(0 0 3px #fc7c51)}
 strong,small{display:block;position:relative}strong{font-size:clamp(15px,min(6vh,8vw),42px)}small{color:#c0e3f3}
-</style>
+</style><body>
+<script data-pc-controls>(()=>{// Only enable the return shortcut in the Flash Isle player.
+function mountDesk(info) {
+  const doc = document
+  const player = window.frameElement?.hasAttribute('data-flash-isle') ? window.frameElement : null
+  const fullDoc = player?.ownerDocument || doc
+  const host = doc.createElement('div')
+  host.id = 'desktop-tools'
+  const root = host.attachShadow({mode:'open'})
+  root.innerHTML = `<style>
+    :host{all:initial;position:fixed;z-index:2147483645;top:44%;left:0;display:block;
+      font:500 15px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+      color:#f3f6fe;--accent:${info.color};pointer-events:none;user-select:none}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    button,a{pointer-events:auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+      border:0;border-radius:10px;color:inherit;background:#2a3040;font:inherit;
+      text-decoration:none;padding:10px 16px;gap:7px;touch-action:manipulation}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    button:hover,a:hover{filter:brightness(1.18)}
+    [hidden]{display:none!important}
+    #handle{height:48px;width:44px;border-radius:0 12px 12px 0;
+      padding:0 6px 0 2px;background:#101620db;border:1px solid #ffffff45;border-left:none;
+      transform:translateX(-37px);transition:transform .2s,opacity .2s;opacity:.62}
+    #handle:hover,#handle:focus-visible,:host([peek]) #handle{transform:none;opacity:1}
+    #handle:after{content:"";position:absolute;right:3px;top:15px;height:16px;width:2px;border-radius:2px;background:#fff9}
+    @media (pointer:coarse) and (max-width:800px){#handle{display:none}}
+    dialog{position:fixed;inset:0;margin:auto;pointer-events:auto;
+      width:min(490px,95vw);max-height:93dvh;background:#131824;color:#f6f8ff;
+      padding:clamp(17px,3.5vh,30px);border:1px solid #ffffff2a;border-radius:20px;
+      box-shadow:0 20px 80px #02081766;touch-action:pan-y;overflow:auto;overscroll-behavior:contain}
+    dialog::backdrop{background:#040913b5;backdrop-filter:blur(7px)}
+    h2{font-size:clamp(22px,4vh,28px);font-weight:800;line-height:1.4;margin:5px 0 14px}
+    small{font:700 12px/1.3 system-ui;color:var(--accent);letter-spacing:1.6px}
+    dl{margin:0 0 20px}
+    dl div{display:grid;grid-template-columns:38% 1fr;gap:8px;align-items:center;
+      padding:clamp(5px,1vh,11px) 0;border-top:1px solid #ffffff16}
+    dt{color:var(--accent);font-weight:700;font-size:14px}dd{margin:0;font-size:14px}
+    nav{display:flex;gap:9px;flex-wrap:wrap}#close{background:var(--accent);color:#101824;font-weight:800;flex:1}
+    #notice{color:#b4bfd0;font-size:13px;margin:12px 0 0}
+    @media(max-height:560px){dialog{width:min(840px,95vw)}dl{columns:2;column-gap:24px}dl div{break-inside:avoid}}
+    @media(prefers-reduced-motion:reduce){#handle{transition:none}}
+  </style>
+  <button type="button" id="handle" title="键鼠操作  /" aria-label="键鼠操作和全屏" aria-keyshortcuts="/">
+   <svg width="24" height="22" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+    <rect x="1" y="3" width="22" height="15" rx="3"/><path d="M5 7h2m2 0h2m2 0h2m2 0h2M5 10.5h2m2 0h2m2 0h2m2 0h2M7.5 14h9"/></svg>
+  </button>
+  <dialog aria-labelledby="head">
+    <small>键鼠操作　 /　 ${info.en}</small><h2 id="head">${info.title}</h2>
+    <dl>${info.keys.concat([['F　/　斜杠键','切换全屏、开关本面板']]).map(([key,desc]) =>
+      '<div><dt>'+key+'</dt><dd>'+desc+'</dd></div>').join('')}</dl>
+    <nav><button id="close" autofocus>回到游戏</button><button id="full">全屏</button>${player?'<button id="back" aria-keyshortcuts="B">返回大厅 <b>B</b></button>':''}</nav>
+    <p id="notice" hidden></p>
+  </dialog>`
+  const get = q => root.querySelector(q)
+  const sheet = get('dialog'), tab = get('#handle'), fullscreen = get('#full')
+  const notice = get('#notice')
+  const byId = id => doc.getElementById(id)
+  function pauseIfRunning() {
+    const pause = byId('pause')
+    if (['iron','valley','lockdown'].includes(info.id) && pause?.getClientRects().length &&
+        (info.id !== 'lockdown' || ['draft','result','pauseLayer','resetPrompt'].every(id => byId(id).hidden))) {
+      pause.click()
+      return true
+    }
+    const event = new Event('desktop-pause', {cancelable:true})
+    return !window.dispatchEvent(event)
+  }
+  function open() {
+    if (sheet.open || doc.querySelector('dialog[open]')) return
+    fullLabel()
+    const paused = pauseIfRunning()
+    notice.textContent = '已暂停。关闭面板后，可在游戏内继续。'
+    notice.hidden = !paused
+    sheet.showModal()
+  }
+  function shut() {
+    sheet.close()
+    // A draft card may have disappeared on pause. If there is no previous
+    // focus target, Chromium can keep focus on a now-hidden dialog button.
+    if(doc.activeElement===host)root.activeElement?.blur()
+  }
+  async function toggleFull() {
+    if (!fullDoc.fullscreenEnabled) return
+    // Place the sheet back above the fullscreen root in WebKit's top layer.
+    const restore=sheet.open
+    if(restore)sheet.close()
+    try {
+      if (fullDoc.fullscreenElement) await fullDoc.exitFullscreen()
+      else await (player?.parentElement || doc.documentElement).requestFullscreen()
+    } catch {
+      if (restore) {notice.hidden = false; notice.textContent = '浏览器限制了网页全屏，可用浏览器菜单进入全屏。'}
+    } finally {
+      fullLabel()
+      if(restore && !sheet.open){
+        sheet.showModal()
+        fullscreen.focus({preventScroll:true})
+      }
+    }
+  }
+  const fullLabel = () => {fullscreen.textContent = fullDoc.fullscreenElement?'退出全屏':'全屏'}
+  fullDoc.addEventListener('fullscreenchange',fullLabel)
+  if (player) addEventListener('pagehide',()=>fullDoc.removeEventListener('fullscreenchange',fullLabel),{once:true})
+  fullscreen.hidden = !fullDoc.fullscreenEnabled
+  fullscreen.onclick = toggleFull
+  tab.onclick = open
+  sheet.addEventListener('cancel', e => {e.preventDefault();shut()})
+  sheet.addEventListener('click',e => {
+    if(e.target === sheet) {
+      const r=sheet.getBoundingClientRect()
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)shut()
+    }
+  })
+  get('#close').onclick = shut
+  if (player) get('#back').onclick = () => player.dispatchEvent(new Event('flash-isle:leave'))
+  // Keep dialog keys out of the game. Native tab, return and space still work.
+  addEventListener('keydown', e => {
+    if (e.altKey||e.metaKey||e.ctrlKey||e.isComposing||e.target?.closest?.('textarea,input,[contenteditable=true]')) return
+    if (sheet.open || (e.target===host && ['Space','Enter'].includes(e.code))) e.stopImmediatePropagation()
+    const help = e.code === 'Slash' || e.key === '?' || e.code === 'F1'
+    if (sheet.open && player && e.code==='KeyB') {
+      e.preventDefault()
+      if(!e.repeat)get('#back').click()
+    } else if (help || (sheet.open && e.code === 'Escape')) {
+      e.stopImmediatePropagation()
+      e.preventDefault()
+      if(!e.repeat) sheet.open ? shut() : open()
+    } else if (e.code === 'KeyF' && fullDoc.fullscreenEnabled && !doc.querySelector('dialog[open]')) {
+      e.stopImmediatePropagation()
+      e.preventDefault()
+      if(!e.repeat) toggleFull()
+    }
+  }, true)
+  // Show the edge control once. Move to the edge any time to reveal it again.
+  doc.body.append(host)
+  if (matchMedia('(pointer:fine)').matches) {
+    host.setAttribute('peek','')
+    setTimeout(()=>host.removeAttribute('peek'),2000)
+  }
+}
+
+
+mountDesk({"id":"halo","title":"光环一拍","en":"PULSE","genre":"节奏","color":"#89fadd","line":"金环和绿环重合时出手。连续十拍，每拍最高 100 分。","keys":[["左键 / 空格 / Enter","开始或击中光环"],["P / Esc","暂停或继续"],["R","暂停或结束后重开"]]})})()</script>
 <main>
 <h1>光环一拍</h1>
 <p>第 <b id="round">1</b> / 10 拍　 得分 <b id="sum">0</b>　 最佳 <b id="best">0</b></p>
@@ -34,7 +175,7 @@ let n=0,sum=0,start=0,r=138,ready=0,best=0;
 try{best=Number(localStorage.getItem('isle.tap.best'))||0}catch{}
 $('best').textContent=best;
 function paint(t){
-  if(n>0 && n<=10){
+  if(n>0 && n<=10 && pausedAt===null){
     r=104+42*Math.cos((t-start)/(330-n*19));
     $('pulse').setAttribute('r',r);
   }
@@ -67,8 +208,48 @@ function hit(){
   $('round').textContent=Math.min(n,10);
   $('sum').textContent=sum;
 }
-document.addEventListener('click',hit);
-document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)hit()}});
+// Freezing the phase preserves the exact radius after switching windows.
+let pausedAt=null,oldLabel='',oldTip=''
+function pauseRing(){
+  if(!n||n>10||pausedAt!==null)return false
+  pausedAt=performance.now()
+  oldLabel=$('value').textContent
+  oldTip=$('tip').textContent
+  $('value').textContent='已暂停'
+  $('tip').textContent='点按或按空格继续'
+  return true
+}
+function continueRing(){
+  if(pausedAt===null)return
+  const now=performance.now()
+  start+=now-pausedAt
+  ready=now+130
+  pausedAt=null
+  $('value').textContent=oldLabel
+  $('tip').textContent=oldTip
+}
+function pressRing(){if(pausedAt!==null)continueRing();else hit()}
+document.addEventListener('click',e=>{if(e.target.closest('main'))pressRing()})
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing)return
+  const k=e.code
+  if(['Space','Enter','KeyP','Escape','KeyR'].includes(k)){
+    e.preventDefault()
+    if(e.repeat)return
+    if(k==='Space'||k==='Enter')pressRing()
+    else if(k==='KeyR'&&(pausedAt!==null||n>10)){
+      pausedAt=null;n=ready=0;hit()
+    }else if(k==='KeyP'||k==='Escape'){
+      if(pausedAt!==null)continueRing()
+      else pauseRing()
+    }
+  }
+})
+addEventListener('desktop-pause',e=>{if(pauseRing())e.preventDefault()})
+addEventListener('blur',pauseRing)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseRing()})
+if(matchMedia('(pointer:fine)').matches)$('tip').textContent='点击或按空格'
+
 requestAnimationFrame(paint);
 </script>
 </html>
