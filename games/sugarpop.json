@@ -1,7 +1,8 @@
 {
   "id": "sugarpop",
   "title": "星糖捏捏",
-  "version": "1.0",
+  "version": "1.0.1",
+  "streamVideo": true,
   "order": 3,
   "genre": "休闲",
   "description": "轻轻一划，橘光星喵的脆壳裂开，里面藏着会回弹的软糖。收集六种夹心，或把星糖拼成横线和斜线，一口气划过整排，攒出巨型星糖。每日星图限 30 手。",
