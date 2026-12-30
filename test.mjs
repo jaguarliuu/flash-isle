@@ -74,3 +74,33 @@ test('单个 HTML 可上架，支持中文与改版，隐藏游戏不会输出�
   put('新游戏.json','{');
   assert.throws(()=>collect(folder),SyntaxError);
 });
+
+test('按需拆分内嵌 MP4，入口和视频一起更新，原始 HTML 保持完整', t=>{
+  const folder=mkdtempSync(join(tmpdir(),'isle-video-'));
+  t.after(()=>rmSync(folder,{recursive:true,force:true}));
+  const video=Buffer.from('\x00\x00\x00\x18ftypisom\x00\x00\x02\x00isomiso2','latin1');
+  const source=b=>'<html><script>const movie="data:video/mp4;base64,'+b.toString('base64')+'";</script></html>';
+  const page=join(folder,'film.html'), meta=join(folder,'film.json');
+  writeFileSync(page,source(video));
+  const before=collect(folder);
+  assert.equal(before.files.size,1);
+  assert.equal(before.files.get(before.games[0].entry).toString(),source(video));
+  writeFileSync(meta,'{"streamVideo":true}');
+  const first=collect(folder);
+  const entry=first.games[0].entry;
+  const html=first.files.get(entry).toString();
+  const clip=html.match(/const movie="(playback-[a-f0-9]{16}\.mp4)"/)?.[1];
+  assert.ok(clip);
+  assert.equal(first.files.size,2);
+  assert.deepEqual(first.files.get(entry.replace('index.html',clip)),video);
+  assert.equal(first.games[0].bytes,Buffer.byteLength(html));
+  assert.equal(readFileSync(page,'utf8'),source(video));
+  writeFileSync(page,source(Buffer.concat([video,Buffer.from('updated')])));
+  assert.notEqual(collect(folder).games[0].entry,entry);
+  for (const bad of [source(Buffer.from('bad')),source(video)+source(video),'<html></html>',source(video).replace('base64,','base64,!')]) {
+    writeFileSync(page,bad);
+    assert.throws(()=>collect(folder),/MP4/);
+  }
+  writeFileSync(meta,'{"streamVideo":"true"}');
+  assert.throws(()=>collect(folder),/布尔值/);
+});

@@ -20,6 +20,24 @@ function read(path,limit=96*1024*1024) {
   check(st.isFile() && st.size>0 && st.size<=limit,'需要非空、大小合规的普通文件 '+path);
   return readFileSync(path);
 }
+// Keep the source playable offline. On the site a large MP4 can use native
+// range requests without blocking the game shell behind a base64 download.
+function separateVideo(page,fail) {
+  const prefix='data:video/mp4;base64,';
+  const start=page.indexOf(prefix);
+  const quote=page[start-1];
+  if (start<1 || (quote!=='"' && quote!=="'") || page.lastIndexOf(prefix)!==start)
+    fail('streamVideo 需要一个用引号包住的内嵌 MP4');
+  const end=page.indexOf(quote,start+prefix.length);
+  if (end<0) fail('内嵌 MP4 缺少结束引号');
+  const base64=page.slice(start+prefix.length,end);
+  const body=Buffer.from(base64,'base64');
+  if (body.toString('base64')!==base64 || body.toString('latin1',4,8)!=='ftyp')
+    fail('内嵌 MP4 的内容无效');
+  const file='playback-'+sha(body).slice(0,16)+'.mp4';
+  return {file,body,html:Buffer.from(page.slice(0,start)+file+page.slice(end))};
+}
+
 export function collect(folder) {
   const files = new Map();
   const ids = new Set();
@@ -34,7 +52,7 @@ export function collect(folder) {
     const sibling=stem+'.json';
     const meta=names.has(sibling) ? JSON.parse(decode(read(join(folder,sibling),65536))) : {};
     if (!meta || typeof meta!=='object' || Array.isArray(meta)) fail('游戏资料需要 JSON 对象');
-    for (const k of ['hidden','featured']) {
+    for (const k of ['hidden','featured','streamVideo']) {
       if (k in meta && typeof meta[k]!=='boolean') fail(k+' 必须是布尔值');
     }
     if (meta.hidden) continue;
@@ -56,9 +74,13 @@ export function collect(folder) {
     const labels=tags ?? [genre,'单机'];
     if (!Array.isArray(labels) || labels.length>4 || labels.some(t=>typeof t!=='string' || t.length>22)) fail('标签格式有误');
     if (!Array.isArray(controls) || controls.some(r=>!Array.isArray(r)||r.length!==2||r.some(v=>typeof v!=='string'))) fail('操作说明格式有误');
-    const entry='games/'+id+'/'+sha(html).slice(0,16)+'/index.html';
-    files.set(entry,html);
-    const row={id,title,genre,description,version,featured,tags:labels,controls,entry,bytes:html.length};
+    const video=meta.streamVideo ? separateVideo(page,fail) : null;
+    const content=video?.html ?? html;
+    const folderKey='games/'+id+'/'+sha(content).slice(0,16)+'/';
+    const entry=folderKey+'index.html';
+    files.set(entry,content);
+    if (video) files.set(folderKey+video.file,video.body);
+    const row={id,title,genre,description,version,featured,tags:labels,controls,entry,bytes:content.length};
     const media={cover:['.webp','.png','.jpg'],thumb:['.sm.webp'],banner:['.wide.webp'],bannerSm:['.wide-sm.webp'],preview:['.mp4']};
     for (const [field,suffixes] of Object.entries(media)) {
       const src=suffixes.map(ext=>stem+ext).find(file=>names.has(file));
