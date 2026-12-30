@@ -8,6 +8,14 @@
 
 首页的四段实机视频静音轮播，可以点击卡片、用方向键或左右滑动来切换。开启系统的减少动态效果设置时，首页默认显示静态画面。点击“立即开玩”后才下载约 47 MB 的 Unity 游戏文件。建议使用支持 WebGL 2 的浏览器。
 
+## [PC 游戏合集](https://jaguarliuu.github.io/flash-isle/#pc)
+
+大厅搜索 `PC` 也能找到这组游戏。鼠标悬停可看实机，点封面进入。按 `/` 打开键位面板，按 `F` 切换全屏，面板内按 `B` 返回大厅。单独打开游戏时不显示返回按钮。游戏成绩、城市进度和收藏保存在当前浏览器，离线文件的存档不会自动同步到网站。
+
+- [钢铁苍穹](https://jaguarliuu.github.io/flash-isle/#play/iron) · [15 秒追击](https://jaguarliuu.github.io/flash-isle/#play/chase) · [午夜封锁](https://jaguarliuu.github.io/flash-isle/#play/lockdown) · [飞越翠谷](https://jaguarliuu.github.io/flash-isle/#play/valley)
+- [城在指间](https://jaguarliuu.github.io/flash-isle/#play/city) · [探索版](https://jaguarliuu.github.io/flash-isle/#play/explore) · [城市 2048](https://jaguarliuu.github.io/flash-isle/#play/mini) · [雪人小镇](https://jaguarliuu.github.io/flash-isle/#play/snow) · [三羊开泰](https://jaguarliuu.github.io/flash-isle/#play/fortune)
+- [提肛节奏大师](https://jaguarliuu.github.io/flash-isle/#play/beat) · [舒缓版](https://jaguarliuu.github.io/flash-isle/#play/slow) · [霓虹疾驰](https://jaguarliuu.github.io/flash-isle/#play/neon) · [云端邮差](https://jaguarliuu.github.io/flash-isle/#play/sky) · [星轨突袭](https://jaguarliuu.github.io/flash-isle/#play/orbit) · [遗迹回路](https://jaguarliuu.github.io/flash-isle/#play/relic) · [光环一拍](https://jaguarliuu.github.io/flash-isle/#play/game-5ac57c2c2ac8)
+
 ## 游戏开发技能库
 
 [浏览技能、复制安装指令或下载 ZIP](https://jaguarliuu.github.io/flash-isle/skills.html) · [查看技能文件](.agents/skills/)

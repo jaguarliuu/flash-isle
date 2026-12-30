@@ -26,7 +26,7 @@
   const stateKey = 'flash-isle.shelf.1';
   let all = [], flagship, filter = '', view = 'discover';
   let storage = true, launch = null, toastId, homeY = 0, lastFocus;
-  const display = {discover:'发现游戏', recent:'最近玩过', saved:'我的收藏'};
+  const display = {discover:'发现游戏', pc:'PC 游戏合集', recent:'最近玩过', saved:'我的收藏'};
   const symbols = {'':'grid','射击':'target','竞速':'speed','冒险':'mountain','益智':'puzzle'};
   const slug = /^[a-z0-9][a-z0-9_-]{0,63}$/;
   const gamesById = id => all.find(g => g.id === id);
@@ -171,6 +171,7 @@
     return tile;
   }
   function sources() {
+    if (view === 'pc') return all.filter(g => g.tags.includes('PC'));
     return view === 'discover' ? all : mine[view].map(gamesById).filter(Boolean);
   }
   function renderGrid() {
@@ -196,6 +197,7 @@
     }));
     if (active) $('filters').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
     cinema.clearCards();
+    $('games').classList.toggle('pc', view === 'pc');
     $('games').replaceChildren(...games.map((g,i)=>{
       const tile=card(g);
       tile.style.setProperty('--delay', Math.min(i,7)*55 + 'ms');
@@ -207,6 +209,7 @@
     const messages = {
       recent:['clock','还没玩过游戏','打开一款游戏，下次就能从这里找到它。'],
       saved:['heart','还没有收藏','点封面右上角的爱心，喜欢的游戏就会收在这里。'],
+      pc:['controller','暂时没有 PC 合集游戏','去发现页看看其他游戏。'],
       discover:['controller','游戏库还没有游戏','请稍后再来。']
     };
     const [name,title,description] = q ? ['search','没有找到相关游戏','换个游戏名或类型试试。'] : messages[view];
@@ -227,7 +230,7 @@
     cinema.sync();
     document.title = '闪游岛 · ' + display[view];
     document.querySelectorAll('nav a').forEach(a => {
-      if (a.hash === '#' + view) a.setAttribute('aria-current','page');
+      if (a.hash === (view === 'pc' ? '#discover' : '#' + view)) a.setAttribute('aria-current','page');
       else a.removeAttribute('aria-current');
     });
     renderGrid();
@@ -386,6 +389,11 @@
       run.frame = frame;
       frame.title = game.title;
       frame.allow = 'fullscreen; autoplay; gamepad';
+      // A same-origin game can return through the same history path as the header.
+      frame.dataset.flashIsle = '';
+      frame.addEventListener('flash-isle:leave', () => {
+        if (launch === run) $('leave').click();
+      });
       run.slow = setTimeout(() => {
         if (launch === run) status('游戏还在加载','可以继续等待，或点右上角的箭头在新标签页单独打开。',true);
       }, 45000);
