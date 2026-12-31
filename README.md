@@ -12,6 +12,7 @@
 
 大厅搜索 `PC` 也能找到这组游戏。鼠标悬停可看实机，点封面进入。按 `/` 打开键位面板，面板内按 `B` 返回大厅。多数游戏按 `F` 切换全屏。单独打开游戏时不显示返回按钮。游戏成绩、城市进度和收藏保存在当前浏览器，离线文件的存档不会自动同步到网站。
 
+- [星律钢琴](https://jaguarliuu.github.io/flash-isle/#play/pianova) · 64 首钢琴曲。用 `D F J K` 跟着落下的音符弹奏，长音按住到末端。也可以选择八键、十键或自由演奏。
 - [雪线狙击](https://jaguarliuu.github.io/flash-isle/#play/frostline) · 右键开镜，左键射击，按住 Shift 屏息，空格隐蔽。战斗中按 `F` 侦察，菜单或暂停时按 `F` 切换全屏。
 - [钢铁苍穹](https://jaguarliuu.github.io/flash-isle/#play/iron) · [15 秒追击](https://jaguarliuu.github.io/flash-isle/#play/chase) · [午夜封锁](https://jaguarliuu.github.io/flash-isle/#play/lockdown) · [飞越翠谷](https://jaguarliuu.github.io/flash-isle/#play/valley)
 - [星糖捏捏](https://jaguarliuu.github.io/flash-isle/#play/sugarpop) · [潮汐货港](https://jaguarliuu.github.io/flash-isle/#play/tideport) · [城在指间](https://jaguarliuu.github.io/flash-isle/#play/city) · [探索版](https://jaguarliuu.github.io/flash-isle/#play/explore) · [城市 2048](https://jaguarliuu.github.io/flash-isle/#play/mini) · [雪人小镇](https://jaguarliuu.github.io/flash-isle/#play/snow) · [三羊开泰](https://jaguarliuu.github.io/flash-isle/#play/fortune)
