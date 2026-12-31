@@ -10,8 +10,9 @@
 
 ## [PC 游戏合集](https://jaguarliuu.github.io/flash-isle/#pc)
 
-大厅搜索 `PC` 也能找到这组游戏。鼠标悬停可看实机，点封面进入。按 `/` 打开键位面板，按 `F` 切换全屏，面板内按 `B` 返回大厅。单独打开游戏时不显示返回按钮。游戏成绩、城市进度和收藏保存在当前浏览器，离线文件的存档不会自动同步到网站。
+大厅搜索 `PC` 也能找到这组游戏。鼠标悬停可看实机，点封面进入。按 `/` 打开键位面板，面板内按 `B` 返回大厅。多数游戏按 `F` 切换全屏。单独打开游戏时不显示返回按钮。游戏成绩、城市进度和收藏保存在当前浏览器，离线文件的存档不会自动同步到网站。
 
+- [雪线狙击](https://jaguarliuu.github.io/flash-isle/#play/frostline) · 右键开镜，左键射击，按住 Shift 屏息，空格隐蔽。战斗中按 `F` 侦察，菜单或暂停时按 `F` 切换全屏。
 - [钢铁苍穹](https://jaguarliuu.github.io/flash-isle/#play/iron) · [15 秒追击](https://jaguarliuu.github.io/flash-isle/#play/chase) · [午夜封锁](https://jaguarliuu.github.io/flash-isle/#play/lockdown) · [飞越翠谷](https://jaguarliuu.github.io/flash-isle/#play/valley)
 - [星糖捏捏](https://jaguarliuu.github.io/flash-isle/#play/sugarpop) · [潮汐货港](https://jaguarliuu.github.io/flash-isle/#play/tideport) · [城在指间](https://jaguarliuu.github.io/flash-isle/#play/city) · [探索版](https://jaguarliuu.github.io/flash-isle/#play/explore) · [城市 2048](https://jaguarliuu.github.io/flash-isle/#play/mini) · [雪人小镇](https://jaguarliuu.github.io/flash-isle/#play/snow) · [三羊开泰](https://jaguarliuu.github.io/flash-isle/#play/fortune)
 - [提肛节奏大师](https://jaguarliuu.github.io/flash-isle/#play/beat) · [舒缓版](https://jaguarliuu.github.io/flash-isle/#play/slow) · [霓虹疾驰](https://jaguarliuu.github.io/flash-isle/#play/neon) · [云端邮差](https://jaguarliuu.github.io/flash-isle/#play/sky) · [星轨突袭](https://jaguarliuu.github.io/flash-isle/#play/orbit) · [遗迹回路](https://jaguarliuu.github.io/flash-isle/#play/relic) · [光环一拍](https://jaguarliuu.github.io/flash-isle/#play/game-5ac57c2c2ac8)
